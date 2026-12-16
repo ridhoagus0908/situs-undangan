@@ -131,14 +131,100 @@ dialog{border:1px solid var(--ln);padding:18px;border-radius:22px;background:#12
 "use strict";
 const $ = id => document.getElementById(id);
 /* bg = latar, acc = aksen emas, acc2 = cahaya kedua, txt = warna teks, light = tema terang */
+
 const themes = [
- {id:"senja",name:"Senja Emas",cat:"Pernikahan",bg:"#0c0b10",acc:"#d6b36a",acc2:"#8a5cff",txt:"#f3ebe0",light:0,orn:"✦",sample:"Damar & Laras"},
- {id:"zamrud",name:"Zamrud Royal",cat:"Pernikahan",bg:"#06130e",acc:"#d8b866",acc2:"#2fbf8a",txt:"#eaf1e6",light:0,orn:"❖",sample:"Aria & Nara"},
- {id:"anggur",name:"Anggur Beludru",cat:"Ulang Tahun",bg:"#17060b",acc:"#e6c39b",acc2:"#ff5a6e",txt:"#f6e9e5",light:0,orn:"❀",sample:"Raka & Ayu"},
- {id:"bintang",name:"Malam Bintang",cat:"Ulang tahun",bg:"#070c1f",acc:"#dcc58f",acc2:"#5b7bff",txt:"#eef2fa",light:0,orn:"✧",sample:"Alya 17"},
- {id:"batik",name:"Batik Emas",cat:"Syukuran",bg:"#130e0a",acc:"#c9a24a",acc2:"#d9722b",txt:"#f1e6d2",light:0,orn:"✺",sample:"Keluarga Adi"},
- {id:"champagne",name:"Champagne Ivory",cat:"Wisuda",bg:"#faf6ec",acc:"#94742a",acc2:"#e8c872",txt:"#3b3322",light:1,orn:"◇",sample:"Wisuda Nisa"}
+ {
+  id:"senja",
+  name:"Senja Emas",
+  cat:"Pernikahan",
+  bg:"#0c0b10", acc:"#d6b36a", acc2:"#8a5cff",
+  txt:"#f3ebe0", light:0, orn:"✦",
+  sample:"Damar & Laras",
+  demo:{
+   guest:"Keluarga dan Sahabat",
+   date:"2027-06-20", time:"10:00",
+   venue:"The Grand Ballroom",
+   address:"Jakarta Selatan",
+   message:"Dengan penuh kebahagiaan, kami mengundang Anda untuk hadir dalam hari pernikahan kami."
+  }
+ },
+ {
+  id:"zamrud",
+  name:"Zamrud Royal",
+  cat:"Pernikahan",
+  bg:"#06130e", acc:"#d8b866", acc2:"#2fbf8a",
+  txt:"#eaf1e6", light:0, orn:"❖",
+  sample:"Aria & Nara",
+  demo:{
+   guest:"Bapak/Ibu dan Keluarga",
+   date:"2027-07-11", time:"09:00",
+   venue:"Royal Garden Hall",
+   address:"Bandung, Jawa Barat",
+   message:"Dengan memohon rahmat dan karunia Tuhan, kami mengundang Anda untuk merayakan hari bahagia kami."
+  }
+ },
+ {
+  id:"anggur",
+  name:"Anggur Beludru",
+  cat:"Ulang tahun",
+  bg:"#17060b", acc:"#e6c39b", acc2:"#ff5a6e",
+  txt:"#f6e9e5", light:0, orn:"❀",
+  sample:"Raka & Ayu",
+  demo:{
+   guest:"Teman-teman Tersayang",
+   date:"2027-08-15", time:"19:00",
+   venue:"Velvet Celebration",
+   address:"Surabaya, Jawa Timur",
+   message:"Dengan bahagia, kami mengundang teman-teman untuk hadir dan merayakan malam spesial bersama."
+  }
+ },
+ {
+  id:"bintang",
+  name:"Malam Bintang",
+  cat:"Ulang tahun",
+  bg:"#070c1f", acc:"#dcc58f", acc2:"#5b7bff",
+  txt:"#eef2fa", light:0, orn:"✧",
+  sample:"Alya 17",
+  demo:{
+   guest:"Sahabat dan Keluarga",
+   date:"2027-09-05", time:"18:30",
+   venue:"Starlight Party Hall",
+   address:"Jakarta",
+   message:"Satu malam penuh cerita dan kebahagiaan. Kehadiranmu akan membuat perayaan ini semakin istimewa."
+  }
+ },
+ {
+  id:"batik",
+  name:"Batik Emas",
+  cat:"Syukuran",
+  bg:"#130e0a", acc:"#c9a24a", acc2:"#d9722b",
+  txt:"#f1e6d2", light:0, orn:"✺",
+  sample:"Keluarga Adi",
+  demo:{
+   guest:"Kerabat dan Tetangga",
+   date:"2027-10-10", time:"11:00",
+   venue:"Kediaman Keluarga Adi",
+   address:"Yogyakarta",
+   message:"Dengan penuh rasa syukur, kami mengundang Bapak/Ibu untuk hadir dalam acara syukuran keluarga kami."
+  }
+ },
+ {
+  id:"champagne",
+  name:"Champagne Ivory",
+  cat:"Wisuda",
+  bg:"#faf6ec", acc:"#94742a", acc2:"#e8c872",
+  txt:"#3b3322", light:1, orn:"◇",
+  sample:"Wisuda Nisa",
+  demo:{
+   guest:"Keluarga dan Sahabat",
+   date:"2027-11-21", time:"13:00",
+   venue:"The Ivory Convention",
+   address:"Semarang, Jawa Tengah",
+   message:"Dengan penuh rasa syukur, saya mengundang Anda untuk merayakan pencapaian dan hari kelulusan saya."
+  }
+ }
 ];
+
 const fields=["category","theme","name","guest","date","time","zone","venue","address","message","phone","gift"];
 $("theme").innerHTML=themes.map(t=>'<option value="'+t.id+'">'+t.name+'</option>').join("");
 const defaults=Object.fromEntries(fields.filter(k=>k!=="theme").map(k=>[k,$(k).value]));defaults.theme="senja";
