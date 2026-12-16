@@ -306,7 +306,14 @@ function renderThemes(){
 }
 function choose(id){let t=lookup(id);$("theme").value=t.id;$("category").value=t.cat;updatePreview();$("studio").scrollIntoView({behavior:"smooth"});status("Tema "+t.name+" dipilih.")}
 $("filters").addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(b){activeFilter=b.dataset.filter;renderThemes()}});
-$("themes").addEventListener("click",e=>{const p=e.target.closest("[data-preview]"),c=e.target.closest("[data-choose]");if(c)choose(c.dataset.choose);if(p){const t=lookup(p.dataset.preview);modalId=t.id;$("modalTitle").textContent=t.name;$("modalFrame").srcdoc=invitation({...defaults,theme:t.id,category:t.cat,name:t.sample,photo:""});$("themeModal").showModal()}});
+$("themes").addEventListener("click",e=>{const p=e.target.closest("[data-preview]"),c=e.target.closest("[data-choose]");if(c)choose(c.dataset.choose);if(p){const t=lookup(p.dataset.preview);modalId=t.id;$("modalTitle").textContent=t.name;$("modalFrame").srcdoc=invitation({
+ ...defaults,
+ ...t.demo,
+ theme:t.id,
+ category:t.cat,
+ name:t.sample,
+ photo:""
+});$("themeModal").showModal()}});
 $("modalClose").addEventListener("click",()=>$("themeModal").close());
 $("modalChoose").addEventListener("click",()=>{$("themeModal").close();choose(modalId)});
 $("editor").addEventListener("input",e=>{if(e.target.id!=="photo")updatePreview()});
