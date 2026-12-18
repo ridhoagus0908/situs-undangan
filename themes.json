@@ -1,0 +1,20 @@
+[
+  {
+    "id": "001",
+    "name": "Luxury Romantic",
+    "category": "Royal",
+    "image": "themes/luxury-romantic/s2.jpg",
+    "demo": "themes/luxury-romantic/index.html",
+    "bg": "#24221e",
+    "fg": "#f6e5c4"
+  },
+  {
+    "id": "002",
+    "name": "Royal Editorial",
+    "category": "Royal",
+    "image": "themes/royal-editorial/palace.webp",
+    "demo": "themes/royal-editorial/index.html",
+    "bg": "#e6d2a7",
+    "fg": "#59432b"
+  }
+]
