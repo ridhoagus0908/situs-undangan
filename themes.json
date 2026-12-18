@@ -1,10 +1,11 @@
+
 [
   {
     "id": "001",
     "name": "Signature Series",
     "category": "Royal",
-    "image": "themes/Signature Series/s2.jpg",
-    "demo": "themes/Signature Series/index.html",
+    "image": "themes/luxury-romantic/s2.jpg",
+    "demo": "themes/luxury-romantic/index.html",
     "bg": "#24221e",
     "fg": "#f6e5c4"
   },
@@ -21,9 +22,9 @@
     "id": "003",
     "name": "Cinematic Series",
     "category": "Cinematic",
-    "image": "themes/royal-editorial/palace.webp",
-    "demo": "themes/royal-editorial/index.html",
-    "bg": "#e6d2a7",
-    "fg": "#59432b"
+    "image": "themes/Cinematic%20Series/s1.jpg",
+    "demo": "themes/Cinematic%20Series/index.html",
+    "bg": "#161616",
+    "fg": "#d4af37"
   }
 ]
