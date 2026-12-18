@@ -8,9 +8,10 @@ function catalogPath(p){
  return parts.length===3 && parts[0]==='themes' && parts.slice(1).every(s=>s!=='.'&&s!=='..'&&/^[\p{L}\p{M}\p{N}_. -]+$/u.test(s)) && /\.(html|webp|png|jpe?g)$/i.test(parts[2]);
  }catch{return false;}
 }
-function mountArt(img,t){
- const choices=[...new Set([t.cover,...t.imageFallbacks])];let i=0;
- const next=()=>{if(++i<choices.length){img.src=choices[i];}else{img.hidden=true;}};
+function mountArt(img,t,i){
+ const choices=[...new Set([t.cover,...t.imageFallbacks])];let n=0;
+ if(i<3){img.loading='eager';if(i===0)img.fetchPriority='high';}
+ const next=()=>{if(++n<choices.length){img.src=choices[n];}else{img.hidden=true;}};
  img.addEventListener('error',next);img.src=choices[0];
 }
 
@@ -24,7 +25,7 @@ const css=`
 #catalog .v-phone{position:absolute;right:7%;top:29%;width:46%;aspect-ratio:390/780;transform:rotate(9deg);display:block;border:5px solid #242424;border-radius:clamp(13px,2vw,23px);background:#242424;box-shadow:8px 15px 25px #0005;overflow:hidden;z-index:2}
 #catalog .v-screen{position:absolute;inset:0;border-radius:inherit;overflow:hidden;background:#f8f2e6}
 #catalog .v-screen>img{width:100%;height:100%;display:block;object-fit:cover;object-position:top}
-#catalog .v-screen>iframe{position:absolute;top:0;left:0;width:390px;height:780px;border:0;transform-origin:top left;transform:scale(var(--v-scale,.30));pointer-events:none;background:#f8f2e6}
+#catalog .v-screen>span.v-preview-fallback{position:absolute;inset:auto 5% 12%;height:auto;min-height:0;padding:8px 3px;border-radius:5px;background:#211d18d9;color:#fff;font-size:clamp(8px,1vw,11px);z-index:2;box-shadow:0 3px 12px #0003}
 #catalog .v-phone:after{content:'';position:absolute;width:35%;height:3%;background:#242424;top:1.5%;left:32.5%;border-radius:20px;pointer-events:none;z-index:3}
 #catalog .v-preview-label{position:absolute;right:5%;bottom:4%;font-size:9px;letter-spacing:.1em;text-transform:uppercase;max-width:70%;text-align:right}
 #catalog .theme-info{padding:19px 20px 21px}#catalog .theme-info .eyebrow{font-size:10px;letter-spacing:.16em;line-height:1.5}#catalog .theme-info h3{font-size:clamp(25px,2.6vw,34px);line-height:1.06;margin:5px 0 8px}#catalog .v-category{font-size:12px;color:#756e63}#catalog .theme-info .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px;padding-top:15px;border-top:1px solid var(--line)}#catalog .theme-info .btn{padding:12px 8px;border-radius:7px;font-size:11px;text-align:center;letter-spacing:0}#catalog .v-screen>span{display:grid;place-items:center;height:100%;color:#59432b;text-align:center;font-size:12px;padding:10px}
@@ -32,24 +33,35 @@ const css=`
 @media(max-width:420px){#catalog .v-art-title{font-size:11px}#catalog .v-series{font-size:9px}#catalog .theme-info .btn{font-size:12px}}
 `;
 const style=document.createElement('style');style.textContent=css;document.head.append(style);
-let observer;
-function mountPhone(screen,t){
- const frame=()=>{if(!screen.isConnected)return;const f=document.createElement('iframe');f.title='Pratinjau cover '+t.name;f.loading='lazy';f.tabIndex=-1;f.setAttribute('aria-hidden','true');f.setAttribute('sandbox','allow-scripts');f.setAttribute('scrolling','no');f.referrerPolicy='same-origin';f.src=t.demo;screen.replaceChildren(f);const resize=()=>screen.style.setProperty('--v-scale',String(screen.clientWidth/390));resize();if(observer)observer.observe(screen);};
- if(t.preview){const img=document.createElement('img');img.alt='Tampilan cover '+t.name;img.loading='lazy';img.decoding='async';img.addEventListener('error',frame,{once:true});img.src=t.preview;screen.replaceChildren(img);}else frame();
+// Foto statis saja: tidak pernah memuat halaman undangan di dalam kartu.
+function mountPhone(screen,t,i){
+ const art=screen.closest('.v-art').querySelector('.v-photo');
+ const placeholder=()=>{
+   const label=document.createElement('span');label.className='v-preview-fallback';
+   label.textContent='Lihat cover asli';
+   screen.replaceChildren(label);
+   const reuse=()=>{if(!art.naturalWidth||!screen.isConnected)return;
+      const img=document.createElement('img');img.alt='Foto tema (bukan screenshot cover)';
+      img.decoding='async';img.loading='lazy';img.src=art.currentSrc||art.src;
+      screen.prepend(img);};
+   if(art.complete&&art.naturalWidth)reuse();else art.addEventListener('load',reuse,{once:true});
+ };
+ if(!t.preview){placeholder();return;}
+ const img=document.createElement('img');img.alt='Tampilan cover '+t.name;
+ img.loading=i<3?'eager':'lazy';img.decoding='async';
+ img.addEventListener('error',placeholder,{once:true});screen.replaceChildren(img);img.src=t.preview;
 }
-if(typeof ResizeObserver!=='undefined')observer=new ResizeObserver(entries=>entries.forEach(({target})=>target.style.setProperty('--v-scale',String(target.clientWidth/390))));
 render=function(cat='Semua'){
- if(observer)observer.disconnect();
  const filtered=themes.filter(t=>cat==='Semua'||t.cat===cat);
  $('count').textContent=filtered.length+' tema · '+cat;
  $('totalThemes').textContent=themes.length+' Tema Tersedia';
  $('filters').replaceChildren();
  for(const c of ['Semua',...new Set(themes.map(t=>t.cat))]){const b=document.createElement('button');b.textContent=c;b.className=c===cat?'active':'';b.setAttribute('aria-pressed',String(c===cat));b.onclick=()=>render(c);$('filters').append(b);}
  $('catalog').innerHTML=filtered.map(t=>`<article class="theme"><div class="v-art" style="--v-bg:${t.bg};--v-fg:${t.fg}"><div class="v-art-title">${esc(t.name)}</div><span class="v-series">${esc(t.cat)}</span><img class="v-photo" alt="Foto tema ${esc(t.name)}" loading="lazy" decoding="async"><a class="v-phone" href="${esc(t.demo)}" target="_blank" rel="noopener" aria-label="Buka demo ${esc(t.name)}"><div class="v-screen"><span>Pratinjau cover</span></div></a><span class="v-preview-label">VOWELLE · COVER PREVIEW</span></div><div class="theme-info"><div class="eyebrow">${esc(t.design)} · ${esc(t.id)}</div><h3>${esc(t.name)}</h3><div class="v-category">${esc(t.cat)} Series</div><div class="actions"><a class="btn outline" href="${esc(t.demo)}" target="_blank" rel="noopener">Lihat Demo</a><button class="btn" type="button" onclick="studio(${themes.indexOf(t)})">Gunakan Tema</button></div></div></article>`).join('');
- $('catalog').querySelectorAll('.v-photo').forEach((img,i)=>mountArt(img,filtered[i]));
- $('catalog').querySelectorAll('.v-screen').forEach((s,i)=>mountPhone(s,filtered[i]));
+ $('catalog').querySelectorAll('.v-photo').forEach((img,i)=>mountArt(img,filtered[i],i));
+ $('catalog').querySelectorAll('.v-screen').forEach((s,i)=>mountPhone(s,filtered[i],i));
  if(!filtered.length)$('catalog').textContent='Belum ada tema tersedia.';
 };
-async function loadCatalog(){try{const r=await fetch('themes.json',{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const rows=await r.json();if(!Array.isArray(rows))throw Error('Format katalog');themes=rows.filter(t=>t&&typeof t.name==='string'&&typeof t.category==='string'&&catalogPath(t.demo)&&catalogPath(t.image)).map(t=>({id:t.id,name:t.name,design:typeof t.design==='string'?t.design:t.name,cat:t.category,cover:t.image,imageFallbacks:Array.isArray(t.imageFallbacks)?t.imageFallbacks.filter(catalogPath):[],preview:catalogPath(t.preview)?t.preview:'',demo:t.demo,bg:color(t.bg,'#24221e'),fg:color(t.fg,'#f6e5c4')}));render();}catch(e){$('count').textContent='Katalog belum dapat dimuat. Periksa themes.json.';$('totalThemes').textContent='Koleksi Vowelle';$('catalog').textContent='Silakan muat ulang halaman.';console.error(e);}}
+async function loadCatalog(){try{const r=await fetch('themes.json',{cache:'no-cache'});if(!r.ok)throw Error('HTTP '+r.status);const rows=await r.json();if(!Array.isArray(rows))throw Error('Format katalog');themes=rows.filter(t=>t&&typeof t.name==='string'&&typeof t.category==='string'&&catalogPath(t.demo)&&catalogPath(t.image)).map(t=>({id:t.id,name:t.name,design:typeof t.design==='string'?t.design:t.name,cat:t.category,cover:t.image,imageFallbacks:Array.isArray(t.imageFallbacks)?t.imageFallbacks.filter(catalogPath):[],preview:catalogPath(t.preview)?t.preview:'',demo:t.demo,bg:color(t.bg,'#24221e'),fg:color(t.fg,'#f6e5c4')}));render();}catch(e){$('count').textContent='Katalog belum dapat dimuat. Periksa themes.json.';$('totalThemes').textContent='Koleksi Vowelle';$('catalog').textContent='Silakan muat ulang halaman.';console.error(e);}}
 loadCatalog();
 })();
