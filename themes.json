@@ -1,30 +1,24 @@
-
 [
   {
     "id": "001",
-    "name": "Signature Series",
-    "category": "Royal",
+    "design": "Luxury Romantic",
+    "name": "Joglo Pawiwahan",
+    "category": "Signature",
     "image": "themes/luxury-romantic/s2.jpg",
+    "preview": "themes/luxury-romantic/preview.webp",
     "demo": "themes/luxury-romantic/index.html",
-    "bg": "#24221e",
+    "bg": "#34281e",
     "fg": "#f6e5c4"
   },
   {
     "id": "002",
-    "name": "Royal Editorial",
-    "category": "Royal",
+    "design": "Royal Editorial",
+    "name": "Royal Palace",
+    "category": "Editorial",
     "image": "themes/royal-editorial/palace.webp",
+    "preview": "themes/royal-editorial/preview.webp",
     "demo": "themes/royal-editorial/index.html",
     "bg": "#e6d2a7",
     "fg": "#59432b"
-  },
-  {
-    "id": "003",
-    "name": "Cinematic Series",
-    "category": "Cinematic",
-    "image": "themes/Cinematic%20Series/s1.webp",
-    "demo": "themes/Cinematic%20Series/index.html",
-    "bg": "#161616",
-    "fg": "#d4af37"
   }
 ]
