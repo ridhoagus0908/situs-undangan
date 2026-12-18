@@ -26,9 +26,9 @@
     "design": "Cinematic Series",
     "name": "Cinematic Love",
     "category": "Cinematic",
-    "image": "themes/cinematic-romance/s2.jpg",
-    "preview": "themes/cinematic-romance/preview.webp",
-    "demo": "themes/cinematic-romance/index.html",
+    "image": "themes/Cinematic%20Series/s2.webp",
+    "preview": "themes/Cinematic%20Series/preview.webp",
+    "demo": "themes/Cinematic%20Series/index.html",
     "bg": "#242b30",
     "fg": "#eee4d4"
   }
