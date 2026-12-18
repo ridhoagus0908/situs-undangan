@@ -145,37 +145,35 @@ footer.ending{position:relative;isolation:isolate;overflow:hidden;min-height:100
 @media(max-width:650px){#rsvp .rsvp-panel{padding:35px 20px}#rsvp .heading h2{font-size:43px}}
 
 
-/* VOWELLE — MOBILE PERFORMANCE */
-.gallery figure{position:relative;min-width:0;min-height:0;background:rgba(250,246,238,.36);contain:layout paint}
-.gallery img{display:block;width:100%;height:100%;object-fit:cover}
-.gallery img:not([src]){visibility:hidden}
-.gallery .photo-missing{display:grid;place-items:center;color:var(--ink);font-size:13px}
-#ending{position:relative;isolation:isolate;background:var(--bg) center/cover no-repeat;overflow:hidden}
-#ending .ending-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0;background:none;animation:none;pointer-events:none}
-#ending .ending-photo[hidden],#ending .ending-photo:not(.photo-ready){visibility:hidden}
-#ending::before{z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.18) 0%,rgba(0,0,0,.25) 42%,var(--ending-color,#00858b) 100%)}
-#ending .ending-copy{position:relative;z-index:2}
-@media(min-width:651px) and (prefers-reduced-motion:no-preference){#ending .ending-photo.photo-ready{animation:endingZoom 18s ease-in-out infinite alternate}}
+/* VOWELLE — optimasi galeri dan penutup di HP */
+#gallery{grid-auto-rows:minmax(0,auto)}
+#gallery figure{background:rgba(57,44,35,.10);min-width:0;position:relative}
+#gallery img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#gallery figure:first-child{aspect-ratio:3/4;grid-row:span 2}
+#gallery .photo-missing{display:grid;place-items:center;padding:10px;text-align:center;color:var(--ink);font-size:13px}
+footer.ending{background:var(--ending-color,#00858b);isolation:isolate;position:relative}
+footer.ending .ending-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0;background:none;display:block}
+footer.ending .ending-photo[hidden],footer.ending .ending-photo:not([src]){display:none}
+footer.ending:before{z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.24) 42%,var(--ending-color,#00858b) 100%)}
+footer.ending .ending-copy{position:relative;z-index:2}
 @media(max-width:650px){
- body{position:relative;isolation:isolate;background:var(--paper)}
- body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--bg) center/cover no-repeat}
- .gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
- .gallery figure,.gallery figure:first-child{grid-row:auto;aspect-ratio:4/5}
- .gallery figure:first-child{grid-column:1/-1;aspect-ratio:4/3}
- .gallery img{transition:none}
- .gallery img:hover{transform:none}
- .gallery-section{opacity:1;transform:none;transition:none}
- .hero-photo:before{animation:none;display:none}
- #ending .ending-photo{animation:none;object-position:center center}
+ body{background:var(--paper);isolation:isolate}
+ body:before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--bg) center/cover no-repeat}
+ #gallery{gap:8px;grid-template-columns:1fr 1fr}
+ #gallery figure:first-child{aspect-ratio:3/4}
+ #gallery img{transition:none}#gallery img:hover{transform:none}
+ #gallery-section.reveal{opacity:1;transform:none;transition:none}
+ footer.ending .ending-photo{animation:none}
 }
 
-</style></head><body class="lock"><div class="cover" id="cover"><div class="cover-photo"></div><div class="cover-copy"><p class="kicker">VOWELLE · The Wedding Edition</p><h1 data-names></h1><p data-date></p><p>Kepada Yth.<br><strong id="guest"></strong></p><button id="open">Buka edisi pernikahan →</button></div></div><select class="theme" id="theme" aria-label="Pilihan latar demo"><option value="palace">Royal Palace</option><option value="garden">Botanical Garden</option><option value="sakura">Sakura Moonlight</option></select><header class="mast"><span>THE WEDDING EDITION</span><a href="#acara">ACARA</a><a href="#rsvp">RSVP</a></header><main><section class="hero"><div class="hero-copy"><p class="kicker">A celebration of love / Vol. 01</p><h1 data-names></h1><p data-date></p><a href="#acara" class="btn">Save the date ↓</a></div><div class="hero-photo"><span class="edition">THE COVER STORY</span></div></section><section class="section reveal" id="mempelai"><div class="heading"><h2>Two hearts.</h2><span>01 / Mempelai</span></div><div class="people" id="people"></div></section><aside class="quote reveal">“Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri, supaya kamu merasa tenteram.”<small>QS. Ar-Rum: 21</small></aside><section class="section reveal" id="acara"><div class="heading"><h2>The occasion.</h2><span>02 / Acara</span></div><div class="event"><div class="event-date"><p class="kicker">Save our date</p><div class="bigdate" id="day"></div><p data-date></p><div class="count" id="count"></div></div><div class="schedule" id="schedule"></div></div></section><section class="section reveal"><div class="heading"><h2>Perjalanan Kami Love Story</h2><span>03 / Kisah</span></div><div class="story" id="story"></div></section><section class="section reveal gallery-section"><div class="heading"><h2>Our Gallery.</h2><span>04 / Galeri</span></div><p id="gallery-note" style="margin-bottom:15px">Galeri suasana demo — dapat diganti dengan foto pengantin.</p><div class="gallery" id="gallery"></div></section><section class="reply" id="rsvp"><div class="section reveal rsvp-panel"><div class="heading"><h2>Ucapan & Doa</h2><span>05 / RSVP</span></div><p class="rsvp-intro">Konfirmasi kehadiran dan sampaikan doa terbaik Anda untuk perjalanan baru kami.</p>
-<form id="wishes" class="rsvp-form"><label class="sr-only" for="wish-name">Nama Anda</label><input id="wish-name" name="nama" placeholder="Nama Anda" required maxlength="80" autocomplete="name"><label class="sr-only" for="wish-text">Ucapan & doa</label><textarea id="wish-text" name="pesan" placeholder="Tuliskan ucapan & doa" required maxlength="500" rows="5"></textarea><label class="sr-only" for="wish-attendance">Konfirmasi kehadiran</label><select id="wish-attendance" name="hadir" required><option value="" selected disabled>Konfirmasi kehadiran</option><option value="Hadir">Hadir</option><option value="Tidak Hadir">Tidak Hadir</option></select><button type="submit">Kirim Ucapan & Doa</button></form><p id="status" role="status">Mode demo: data tersimpan di perangkat ini.</p><div id="messages" aria-live="polite"></div></div></section><section class="section reveal"><div class="heading"><h2>Tanda Kasih.</h2><span>06 / Hadiah</span></div><div class="gift"><h3>Wedding Gift</h3><p class="gift-sub">Kehadiran dan doa restu Anda merupakan hadiah terindah bagi kami. Apabila berkenan memberikan tanda kasih, Anda dapat mengirimkannya melalui rekening berikut. Terima kasih atas segala kebaikan dan kasih sayang Anda.</p><details><summary>✧ Kirim Hadiah</summary><div id="accounts"></div><div class="gift-status" id="giftStatus" role="status" aria-live="polite"></div></details></div></section></main><footer class="ending" id="ending"><img class="ending-photo" id="endingImage" alt="" aria-hidden="true" decoding="async"><div class="ending-copy"><p>Atas kehadiran dan doa restu Bapak/Ibu/Saudara/i sekalian, kami mengucapkan terima kasih.</p><p class="salutation">Wassalamualaikum Wr. Wb.</p><p><strong><i>Kami yang berbahagia</i></strong></p><h2 data-names></h2><div class="credit">Made with ♥ by<div class="brand">VOWELLE</div><p>Digital Wedding Invitation</p></div><a class="wa" id="endingWA" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp VOWELLE"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.6 7.5L3 20.5l1.3-4.8A8.5 8.5 0 1 1 20.5 11.7Z"/><path d="M8 7.5c-2 2 2.5 7.5 5.5 8.5 2 .7 3.5-1.2 2.7-2l-2.4-1.3-1 1c-1.7-.8-2.7-1.8-3.4-3.4l1-1-1.2-2.2Z"/></svg></a><button id="replay">Ulangi undangan</button></div></footer><div class="tools"><button id="music" hidden aria-label="Putar atau jeda musik">♪ Musik</button><button id="nextMusic" hidden aria-label="Lagu berikutnya">⏭</button><button id="auto">↓ Auto</button></div><audio id="audio" preload="none" preload="metadata"></audio><script>
+</style></head><body class="lock"><div class="cover" id="cover"><div class="cover-photo"></div><div class="cover-copy"><p class="kicker">The Wedding of</p><h1 data-names></h1><p data-date></p><p>Kepada Yth.<br><strong id="guest"></strong></p><button id="open">Buka Undangan</button></div></div><select class="theme" id="theme" aria-label="Pilihan latar demo"><option value="palace">Royal Palace</option><option value="garden">Botanical Garden</option><option value="sakura">Sakura Moonlight</option></select><header class="mast"><span>THE WEDDING EDITION</span><a href="#acara">ACARA</a><a href="#rsvp">RSVP</a></header><main><section class="hero"><div class="hero-copy"><p class="kicker">A celebration of love / Vol. 01</p><h1 data-names></h1><p data-date></p><a href="#acara" class="btn">Save the date</a></div><div class="hero-photo"><span class="edition">THE COVER STORY</span></div></section><section class="section reveal" id="mempelai"><div class="heading"><h2>Two hearts.</h2><span>01 / Mempelai</span></div><div class="people" id="people"></div></section><aside class="quote reveal">“Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri, supaya kamu merasa tenteram.”<small>QS. Ar-Rum: 21</small></aside><section class="section reveal" id="acara"><div class="heading"><h2>The occasion.</h2><span>02 / Acara</span></div><div class="event"><div class="event-date"><p class="kicker">Save our date</p><div class="bigdate" id="day"></div><p data-date></p><div class="count" id="count"></div></div><div class="schedule" id="schedule"></div></div></section><section class="section reveal"><div class="heading"><h2>Perjalanan Kami Love Story</h2><span>03 / Kisah</span></div><div class="story" id="story"></div></section><section class="section reveal" id="gallery-section"><div class="heading"><h2>Our Gallery.</h2><span>04 / Galeri</span></div><p id="gallery-note" style="margin-bottom:15px">Galeri suasana demo — dapat diganti dengan foto pengantin.</p><div class="gallery" id="gallery"></div></section><section class="reply" id="rsvp"><div class="section reveal rsvp-panel"><div class="heading"><h2>Ucapan & Doa</h2><span>05 / RSVP</span></div><p class="rsvp-intro">Konfirmasi kehadiran dan sampaikan doa terbaik Anda untuk perjalanan baru kami.</p>
+<form id="wishes" class="rsvp-form"><label class="sr-only" for="wish-name">Nama Anda</label><input id="wish-name" name="nama" placeholder="Nama Anda" required maxlength="80" autocomplete="name"><label class="sr-only" for="wish-text">Ucapan & doa</label><textarea id="wish-text" name="pesan" placeholder="Tuliskan ucapan & doa" required maxlength="500" rows="5"></textarea><label class="sr-only" for="wish-attendance">Konfirmasi kehadiran</label><select id="wish-attendance" name="hadir" required><option value="" selected disabled>Konfirmasi kehadiran</option><option value="Hadir">Hadir</option><option value="Tidak Hadir">Tidak Hadir</option></select><button type="submit">Kirim Ucapan & Doa</button></form><p id="status" role="status">Mode demo: data tersimpan di perangkat ini.</p><div id="messages" aria-live="polite"></div></div></section><section class="section reveal"><div class="heading"><h2>Tanda Kasih.</h2><span>06 / Hadiah</span></div><div class="gift"><h3>Wedding Gift</h3><p class="gift-sub">Kehadiran dan doa restu Anda merupakan hadiah terindah bagi kami. Apabila berkenan memberikan tanda kasih, Anda dapat mengirimkannya melalui rekening berikut. Terima kasih atas segala kebaikan dan kasih sayang Anda.</p><details><summary>✧ Kirim Hadiah</summary><div id="accounts"></div><div class="gift-status" id="giftStatus" role="status" aria-live="polite"></div></details></div></section></main><footer class="ending" id="ending"><img class="ending-photo" id="endingImage" alt="" aria-hidden="true" decoding="async"><div class="ending-copy"><p>Atas kehadiran dan doa restu Bapak/Ibu/Saudara/i sekalian, kami mengucapkan terima kasih.</p><p class="salutation">Wassalamualaikum Wr. Wb.</p><p><strong><i>Kami yang berbahagia</i></strong></p><h2 data-names></h2><div class="credit">Made with ♥ by<div class="brand">VOWELLE</div><p>Digital Wedding Invitation</p></div><a class="wa" id="endingWA" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp VOWELLE"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.6 7.5L3 20.5l1.3-4.8A8.5 8.5 0 1 1 20.5 11.7Z"/><path d="M8 7.5c-2 2 2.5 7.5 5.5 8.5 2 .7 3.5-1.2 2.7-2l-2.4-1.3-1 1c-1.7-.8-2.7-1.8-3.4-3.4l1-1-1.2-2.2Z"/></svg></a><button id="replay">Ulangi undangan</button></div></footer><div class="tools"><button id="music" hidden aria-label="Putar atau jeda musik">♪ Musik</button><button id="nextMusic" hidden aria-label="Lagu berikutnya">⏭</button><button id="auto">↓ Auto</button></div><audio id="audio" preload="metadata"></audio><script>
 // PENGATURAN UTAMA — ganti data, gambar dan musik di sini.
 const CFG={
  nama:['Bulan','Lee'],lengkap:['Bulan Sutena','Lee Min Hoo'],ortu:['Putri dari Bapak & Ibu (isi nama)','Putra dari Bapak & Ibu (isi nama)'],tanggal:'2027-06-20T08:00:00+07:00',
  bg:'palace.webp',
- // Foto penutup: nama file lengkap, termasuk ekstensi.
+ // true jika versi .webp sudah diunggah; false jika hanya memakai PNG/JPG.
+ fotoRingan:true,
  ending:'s5.png',endingColor:'#00858b',endingWA:'6281260692587',
  // MUSIK: tambahkan nama file atau URL audio langsung, sebanyak yang diperlukan.
  musik:[
@@ -184,9 +182,7 @@ const CFG={
    // 'https://domain-anda.com/lagu3.mp3',
  ],
  rsvpPhoto:'s5.png',
- // Jika tersedia, prioritaskan versi WebP; otomatis kembali ke PNG/JPG jika belum diupload.
- fotoRingan:true,
- foto:['',''],galeri:[
+ foto:['wanita 3.jpg','pria 3.jpg'],galeri:[
   's1.png',
   's2.png',
   's3.png',
@@ -197,7 +193,7 @@ const CFG={
   {bank:'BCA',logo:'bca.png',nomor:'1234567890',nama:'Bulan Sutena'},
   {bank:'BRI',logo:'bri.png',nomor:'7433654987412',nama:'Lee Min Hoo'}
 ]};
-const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const date=new Date(CFG.tanggal),fmt=new Intl.DateTimeFormat('id-ID',{dateStyle:'full',timeZone:'Asia/Jakarta'});document.querySelectorAll('[data-names]').forEach(e=>e.textContent=CFG.nama.join(' & '));document.querySelectorAll('[data-date]').forEach(e=>e.textContent=fmt.format(date));$('#day').textContent=new Intl.DateTimeFormat('id-ID',{day:'numeric',timeZone:'Asia/Jakarta'}).format(date);$('#guest').textContent=new URLSearchParams(location.search).get('to')||'Tamu Undangan';function bg(u){document.documentElement.style.setProperty('--bg',`url(${JSON.stringify(u)})`)}bg(CFG.bg);if(CFG.rsvpPhoto)$('#rsvp').style.setProperty('--rsvp-photo',`url(${JSON.stringify(CFG.rsvpPhoto)})`);$('#ending').style.setProperty('--ending-color',CFG.endingColor);$('#endingWA').href='https://wa.me/'+CFG.endingWA.replace(/[^0-9]/g,'');$('#theme').onchange=e=>bg(e.target.value+'.webp');$('#people').innerHTML=CFG.lengkap.map((n,i)=>`<article class="person"><div class="portrait">${CFG.foto[i]?`<img src="${esc(CFG.foto[i])}" alt="${esc(n)}">`:'<small>Ruang foto mempelai</small>'}</div><p class="kicker" style="margin-top:15px">${i?'The Groom':'The Bride'}</p><h3>${esc(n)}</h3><p>${esc(CFG.ortu[i])}</p></article>`).join('');$('#schedule').innerHTML=CFG.acara.map(a=>`<article><h3>${esc(a[0])}</h3><p>${esc(a[1])}</p></article>`).join('')+`<article><p>${esc(CFG.lokasi)}</p><a href="${esc(CFG.maps)}" target="_blank" rel="noopener" class="btn">Google Maps</a></article>`;$('#story').innerHTML=CFG.kisah.map(a=>`<article><b>${esc(a[0])}</b><p>${esc(a[1])}</p></article>`).join('');// GALERI & ENDING: muat lebih awal saat mendekati layar, dengan WebP opsional dan fallback.
+const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const date=new Date(CFG.tanggal),fmt=new Intl.DateTimeFormat('id-ID',{dateStyle:'full',timeZone:'Asia/Jakarta'});document.querySelectorAll('[data-names]').forEach(e=>e.textContent=CFG.nama.join(' & '));document.querySelectorAll('[data-date]').forEach(e=>e.textContent=fmt.format(date));$('#day').textContent=new Intl.DateTimeFormat('id-ID',{day:'numeric',timeZone:'Asia/Jakarta'}).format(date);$('#guest').textContent=new URLSearchParams(location.search).get('to')||'Tamu Undangan';function bg(u){document.documentElement.style.setProperty('--bg',`url(${JSON.stringify(u)})`)}bg(CFG.bg);if(CFG.rsvpPhoto)$('#rsvp').style.setProperty('--rsvp-photo',`url(${JSON.stringify(CFG.rsvpPhoto)})`);$('#ending').style.setProperty('--ending-color',CFG.endingColor);$('#endingWA').href='https://wa.me/'+CFG.endingWA.replace(/[^0-9]/g,'');$('#theme').onchange=e=>bg(/\.(webp|png|jpe?g)$/i.test(e.target.value)?e.target.value:e.target.value+'.webp');$('#people').innerHTML=CFG.lengkap.map((n,i)=>`<article class="person"><div class="portrait">${CFG.foto[i]?`<img src="${esc(CFG.foto[i])}" alt="${esc(n)}">`:'<small>Ruang foto mempelai</small>'}</div><p class="kicker" style="margin-top:15px">${i?'The Groom':'The Bride'}</p><h3>${esc(n)}</h3><p>${esc(CFG.ortu[i])}</p></article>`).join('');$('#schedule').innerHTML=CFG.acara.map(a=>`<article><h3>${esc(a[0])}</h3><p>${esc(a[1])}</p></article>`).join('')+`<article><p>${esc(CFG.lokasi)}</p><a href="${esc(CFG.maps)}" target="_blank" rel="noopener" class="btn">Google Maps</a></article>`;$('#story').innerHTML=CFG.kisah.map(a=>`<article><b>${esc(a[0])}</b><p>${esc(a[1])}</p></article>`).join('');// GALERI & ENDING — WebP opsional, kembali ke foto asli jika tidak tersedia.
 const galleryFiles=CFG.galeri.length?CFG.galeri:['palace.webp','garden.webp','sakura.webp'];
 function photoCandidates(files){
  const out=[];
@@ -212,20 +208,22 @@ function photoCandidates(files){
 function loadPhoto(img,files,failed){
  const options=photoCandidates(files);let i=0;
  const next=()=>{if(i>=options.length){img.onerror=null;img.hidden=true;if(failed)failed();return;}img.hidden=false;img.src=options[i++];};
- img.onerror=next;img.onload=()=>{img.classList.add('photo-ready');img.onerror=null;};next();
+ img.onerror=next;img.onload=()=>{img.onerror=null;};next();
 }
-function nearViewport(el,fn,margin='700px'){
+function nearViewport(el,fn,margin='1000px'){
  if(!('IntersectionObserver' in window)){fn();return;}
  const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){observer.disconnect();fn();}},{rootMargin:margin});observer.observe(el);
 }
 const gallery=$('#gallery');
 galleryFiles.forEach((url,i)=>{
- const fig=document.createElement('figure');const img=new Image();img.alt='Foto galeri '+(i+1);img.decoding='async';img.fetchPriority='low';fig.append(img);gallery.append(fig);
+ const fig=document.createElement('figure');const img=new Image();img.alt='Foto galeri '+(i+1);img.decoding='async';img.fetchPriority=i<3?'auto':'low';fig.append(img);gallery.append(fig);
  nearViewport(fig,()=>loadPhoto(img,[url],()=>{fig.classList.add('photo-missing');fig.textContent='Foto belum tersedia';}));
 });
+// Ending dimuat ketika galeri mulai didekati, agar siap sebelum tamu sampai di penutup.
 const endingImage=$('#endingImage');
-nearViewport($('#ending'),()=>loadPhoto(endingImage,[CFG.ending,...galleryFiles.slice().reverse(),CFG.bg]),'900px');
-if(CFG.galeri.length)$('#gallery-note').hidden=true;function tick(){let s=Math.max(0,Math.floor((date-Date.now())/1000));$('#count').innerHTML=[[Math.floor(s/86400),'Hari'],[Math.floor(s/3600)%24,'Jam'],[Math.floor(s/60)%60,'Menit'],[s%60,'Detik']].map(a=>`<div><b>${a[0]}</b><small>${a[1]}</small></div>`).join('')}tick();setInterval(tick,1000);const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}));document.querySelectorAll('.reveal').forEach(e=>io.observe(e));// PLAYLIST — menerima satu file atau banyak file; urut dan berulang.
+let endingStarted=false;function prepareEnding(){if(endingStarted)return;endingStarted=true;loadPhoto(endingImage,[CFG.ending,...galleryFiles.slice().reverse(),CFG.bg]);}
+nearViewport(gallery,prepareEnding,'1200px');nearViewport($('#ending'),prepareEnding,'1200px');
+if(CFG.galeri.length)$('#gallery-note').hidden=true;function tick(){let s=Math.max(0,Math.floor((date-Date.now())/1000));$('#count').innerHTML=[[Math.floor(s/86400),'Hari'],[Math.floor(s/3600)%24,'Jam'],[Math.floor(s/60)%60,'Menit'],[s%60,'Detik']].map(a=>`<div><b>${a[0]}</b><small>${a[1]}</small></div>`).join('')}tick();setInterval(tick,1000);if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}));document.querySelectorAll('.reveal').forEach(e=>io.observe(e));}else{document.querySelectorAll('.reveal').forEach(e=>e.classList.add('show'));}// PLAYLIST — menerima satu file atau banyak file; urut dan berulang.
 const audio=$('#audio'), musicBtn=$('#music'), nextBtn=$('#nextMusic');
 const tracks=(Array.isArray(CFG.musik)?CFG.musik:[CFG.musik]).filter(x=>typeof x==='string'&&x.trim()).map(x=>x.trim());
 let trackIndex=0, playingWanted=false;
