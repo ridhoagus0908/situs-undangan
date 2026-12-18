@@ -20,5 +20,16 @@
     "demo": "themes/royal-editorial/index.html",
     "bg": "#e6d2a7",
     "fg": "#59432b"
+  },
+  {
+    "id": "003",
+    "design": "Cinematic Series",
+    "name": "Cinematic Love",
+    "category": "Cinematic",
+    "image": "themes/cinematic-romance/s2.jpg",
+    "preview": "themes/cinematic-romance/preview.webp",
+    "demo": "themes/cinematic-romance/index.html",
+    "bg": "#242b30",
+    "fg": "#eee4d4"
   }
 ]
