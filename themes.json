@@ -1,10 +1,10 @@
 [
   {
     "id": "001",
-    "name": "Luxury Romantic",
+    "name": "Signature Series",
     "category": "Royal",
-    "image": "themes/luxury-romantic/s2.jpg",
-    "demo": "themes/luxury-romantic/index.html",
+    "image": "themes/Signature Series/s2.jpg",
+    "demo": "themes/Signature Series/index.html",
     "bg": "#24221e",
     "fg": "#f6e5c4"
   },
