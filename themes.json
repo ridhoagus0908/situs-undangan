@@ -4,56 +4,51 @@
     "design": "Luxury Romantic",
     "name": "Joglo Pawiwahan",
     "category": "Luxury",
-    "image": "themes/luxury-romantic/s2.jpg",
+    "image": "themes/catalog/001.webp",
     "preview": "themes/luxury-romantic/preview.webp",
     "demo": "themes/luxury-romantic/index.html",
     "bg": "#34281e",
-    "fg": "#f6e5c4"
+    "fg": "#f6e5c4",
+    "imageFallbacks": [
+      "themes/luxury-romantic/tema%20background%20html.webp"
+    ]
   },
   {
     "id": "002",
     "design": "Royal Editorial",
     "name": "Royal Palace",
     "category": "Editorial",
-    "image": "themes/royal-editorial/palace.webp",
+    "image": "themes/catalog/002.webp",
     "preview": "themes/royal-editorial/preview.webp",
     "demo": "themes/royal-editorial/index.html",
     "bg": "#e6d2a7",
-    "fg": "#59432b"
+    "fg": "#59432b",
+    "imageFallbacks": [
+      "themes/royal-editorial/palace.webp"
+    ]
   },
   {
     "id": "003",
     "design": "Cinematic Series",
     "name": "Cinematic Love",
     "category": "Cinematic",
-    "image": "themes/Cinematic%20Series/s2.webp",
+    "image": "themes/catalog/003.webp",
     "preview": "themes/Cinematic%20Series/preview.webp",
     "demo": "themes/Cinematic%20Series/index.html",
     "bg": "#242b30",
-    "fg": "#eee4d4"
+    "fg": "#eee4d4",
+    "imageFallbacks": [
+      "themes/Cinematic%20Series/s2.webp"
+    ]
   },
   {
     "id": "004",
     "design": "Royal Editorial",
     "name": "Botanical Élysée",
     "category": "Editorial",
-    "image": "themes/Botanical%20%C3%89lys%C3%A9e/garden.webp",
+    "image": "themes/catalog/004.webp",
     "imageFallbacks": [
-      "themes/Botanical%20%C3%89lys%C3%A9e/garden.png",
-      "themes/Botanical%20%C3%89lys%C3%A9e/garden.jpg",
-      "themes/Botanical%20%C3%89lys%C3%A9e/garden.jpeg",
-      "themes/Botanical%20%C3%89lys%C3%A9e/Botanical%20%C3%89lys%C3%A9e.webp",
-      "themes/Botanical%20%C3%89lys%C3%A9e/Botanical%20%C3%89lys%C3%A9e.png",
-      "themes/Botanical%20%C3%89lys%C3%A9e/Botanical%20%C3%89lys%C3%A9e.jpg",
-      "themes/Botanical%20%C3%89lys%C3%A9e/Botanical%20%C3%89lys%C3%A9e.jpeg",
-      "themes/Botanical%20%C3%89lys%C3%A9e/botanical%20%C3%A9lys%C3%A9e.webp",
-      "themes/Botanical%20%C3%89lys%C3%A9e/botanical%20%C3%A9lys%C3%A9e.png",
-      "themes/Botanical%20%C3%89lys%C3%A9e/botanical%20%C3%A9lys%C3%A9e.jpg",
-      "themes/Botanical%20%C3%89lys%C3%A9e/botanical%20%C3%A9lys%C3%A9e.jpeg",
-      "themes/Botanical%20%C3%89lys%C3%A9e/s1.webp",
-      "themes/Botanical%20%C3%89lys%C3%A9e/s2.webp",
-      "themes/Botanical%20%C3%89lys%C3%A9e/s1.png",
-      "themes/Botanical%20%C3%89lys%C3%A9e/s1.jpg"
+      "themes/Botanical%20%C3%89lys%C3%A9e/garden.webp"
     ],
     "preview": "themes/Botanical%20%C3%89lys%C3%A9e/preview.webp",
     "demo": "themes/Botanical%20%C3%89lys%C3%A9e/index.html",
@@ -65,23 +60,9 @@
     "design": "Royal Editorial",
     "name": "Sakura Moonlight",
     "category": "Editorial",
-    "image": "themes/Sakura%20Moonlight/sakura.webp",
+    "image": "themes/catalog/005.webp",
     "imageFallbacks": [
-      "themes/Sakura%20Moonlight/sakura.png",
-      "themes/Sakura%20Moonlight/sakura.jpg",
-      "themes/Sakura%20Moonlight/sakura.jpeg",
-      "themes/Sakura%20Moonlight/Sakura%20Moonlight.webp",
-      "themes/Sakura%20Moonlight/Sakura%20Moonlight.png",
-      "themes/Sakura%20Moonlight/Sakura%20Moonlight.jpg",
-      "themes/Sakura%20Moonlight/Sakura%20Moonlight.jpeg",
-      "themes/Sakura%20Moonlight/sakura%20moonlight.webp",
-      "themes/Sakura%20Moonlight/sakura%20moonlight.png",
-      "themes/Sakura%20Moonlight/sakura%20moonlight.jpg",
-      "themes/Sakura%20Moonlight/sakura%20moonlight.jpeg",
-      "themes/Sakura%20Moonlight/s1.webp",
-      "themes/Sakura%20Moonlight/s2.webp",
-      "themes/Sakura%20Moonlight/s1.png",
-      "themes/Sakura%20Moonlight/s1.jpg"
+      "themes/Sakura%20Moonlight/sakura.webp"
     ],
     "preview": "themes/Sakura%20Moonlight/preview.webp",
     "demo": "themes/Sakura%20Moonlight/index.html",
@@ -93,27 +74,9 @@
     "design": "Royal Editorial",
     "name": "Royal Champagne",
     "category": "Editorial",
-    "image": "themes/Royal%20Champagne/royal-champagne.webp",
+    "image": "themes/catalog/006.webp",
     "imageFallbacks": [
-      "themes/Royal%20Champagne/royal-champagne.png",
-      "themes/Royal%20Champagne/royal-champagne.jpg",
-      "themes/Royal%20Champagne/royal-champagne.jpeg",
-      "themes/Royal%20Champagne/Royal%20Champagne.webp",
-      "themes/Royal%20Champagne/Royal%20Champagne.png",
-      "themes/Royal%20Champagne/Royal%20Champagne.jpg",
-      "themes/Royal%20Champagne/Royal%20Champagne.jpeg",
-      "themes/Royal%20Champagne/royal%20champagne.webp",
-      "themes/Royal%20Champagne/royal%20champagne.png",
-      "themes/Royal%20Champagne/royal%20champagne.jpg",
-      "themes/Royal%20Champagne/royal%20champagne.jpeg",
-      "themes/Royal%20Champagne/royal_champagne.webp",
-      "themes/Royal%20Champagne/royal_champagne.png",
-      "themes/Royal%20Champagne/royal_champagne.jpg",
-      "themes/Royal%20Champagne/royal_champagne.jpeg",
-      "themes/Royal%20Champagne/s1.webp",
-      "themes/Royal%20Champagne/s2.webp",
-      "themes/Royal%20Champagne/s1.png",
-      "themes/Royal%20Champagne/s1.jpg"
+      "themes/Royal%20Champagne/royal%20champagne.png"
     ],
     "preview": "themes/Royal%20Champagne/preview.webp",
     "demo": "themes/Royal%20Champagne/index.html",
@@ -125,27 +88,9 @@
     "design": "Royal Editorial",
     "name": "Midnight Elegance",
     "category": "Editorial",
-    "image": "themes/Midnight%20Elegance/midnight-elegance.webp",
+    "image": "themes/catalog/007.webp",
     "imageFallbacks": [
-      "themes/Midnight%20Elegance/midnight-elegance.png",
-      "themes/Midnight%20Elegance/midnight-elegance.jpg",
-      "themes/Midnight%20Elegance/midnight-elegance.jpeg",
-      "themes/Midnight%20Elegance/Midnight%20Elegance.webp",
-      "themes/Midnight%20Elegance/Midnight%20Elegance.png",
-      "themes/Midnight%20Elegance/Midnight%20Elegance.jpg",
-      "themes/Midnight%20Elegance/Midnight%20Elegance.jpeg",
-      "themes/Midnight%20Elegance/midnight%20elegance.webp",
-      "themes/Midnight%20Elegance/midnight%20elegance.png",
-      "themes/Midnight%20Elegance/midnight%20elegance.jpg",
-      "themes/Midnight%20Elegance/midnight%20elegance.jpeg",
-      "themes/Midnight%20Elegance/midnight_elegance.webp",
-      "themes/Midnight%20Elegance/midnight_elegance.png",
-      "themes/Midnight%20Elegance/midnight_elegance.jpg",
-      "themes/Midnight%20Elegance/midnight_elegance.jpeg",
-      "themes/Midnight%20Elegance/s1.webp",
-      "themes/Midnight%20Elegance/s2.webp",
-      "themes/Midnight%20Elegance/s1.png",
-      "themes/Midnight%20Elegance/s1.jpg"
+      "themes/Midnight%20Elegance/midnight%20elegance.png"
     ],
     "preview": "themes/Midnight%20Elegance/preview.webp",
     "demo": "themes/Midnight%20Elegance/index.html",
@@ -157,27 +102,9 @@
     "design": "Royal Editorial",
     "name": "Eternal Romance",
     "category": "Editorial",
-    "image": "themes/Eternal%20Romance/eternal-romance.webp",
+    "image": "themes/catalog/008.webp",
     "imageFallbacks": [
-      "themes/Eternal%20Romance/eternal-romance.png",
-      "themes/Eternal%20Romance/eternal-romance.jpg",
-      "themes/Eternal%20Romance/eternal-romance.jpeg",
-      "themes/Eternal%20Romance/Eternal%20Romance.webp",
-      "themes/Eternal%20Romance/Eternal%20Romance.png",
-      "themes/Eternal%20Romance/Eternal%20Romance.jpg",
-      "themes/Eternal%20Romance/Eternal%20Romance.jpeg",
-      "themes/Eternal%20Romance/eternal%20romance.webp",
-      "themes/Eternal%20Romance/eternal%20romance.png",
-      "themes/Eternal%20Romance/eternal%20romance.jpg",
-      "themes/Eternal%20Romance/eternal%20romance.jpeg",
-      "themes/Eternal%20Romance/eternal_romance.webp",
-      "themes/Eternal%20Romance/eternal_romance.png",
-      "themes/Eternal%20Romance/eternal_romance.jpg",
-      "themes/Eternal%20Romance/eternal_romance.jpeg",
-      "themes/Eternal%20Romance/s1.webp",
-      "themes/Eternal%20Romance/s2.webp",
-      "themes/Eternal%20Romance/s1.png",
-      "themes/Eternal%20Romance/s1.jpg"
+      "themes/Eternal%20Romance/eternal%20romance.png"
     ],
     "preview": "themes/Eternal%20Romance/preview.webp",
     "demo": "themes/Eternal%20Romance/index.html",
@@ -189,27 +116,9 @@
     "design": "Royal Editorial",
     "name": "Emerald Majesty",
     "category": "Editorial",
-    "image": "themes/Emerald%20Majesty/emerald-majesty.webp",
+    "image": "themes/catalog/009.webp",
     "imageFallbacks": [
-      "themes/Emerald%20Majesty/emerald-majesty.png",
-      "themes/Emerald%20Majesty/emerald-majesty.jpg",
-      "themes/Emerald%20Majesty/emerald-majesty.jpeg",
-      "themes/Emerald%20Majesty/Emerald%20Majesty.webp",
-      "themes/Emerald%20Majesty/Emerald%20Majesty.png",
-      "themes/Emerald%20Majesty/Emerald%20Majesty.jpg",
-      "themes/Emerald%20Majesty/Emerald%20Majesty.jpeg",
-      "themes/Emerald%20Majesty/emerald%20majesty.webp",
-      "themes/Emerald%20Majesty/emerald%20majesty.png",
-      "themes/Emerald%20Majesty/emerald%20majesty.jpg",
-      "themes/Emerald%20Majesty/emerald%20majesty.jpeg",
-      "themes/Emerald%20Majesty/emerald_majesty.webp",
-      "themes/Emerald%20Majesty/emerald_majesty.png",
-      "themes/Emerald%20Majesty/emerald_majesty.jpg",
-      "themes/Emerald%20Majesty/emerald_majesty.jpeg",
-      "themes/Emerald%20Majesty/s1.webp",
-      "themes/Emerald%20Majesty/s2.webp",
-      "themes/Emerald%20Majesty/s1.png",
-      "themes/Emerald%20Majesty/s1.jpg"
+      "themes/Emerald%20Majesty/emerald%20majesty.png"
     ],
     "preview": "themes/Emerald%20Majesty/preview.webp",
     "demo": "themes/Emerald%20Majesty/index.html",
@@ -221,27 +130,9 @@
     "design": "Royal Editorial",
     "name": "Sapphire Royale",
     "category": "Editorial",
-    "image": "themes/Sapphire%20Royale/sapphire-royale.webp",
+    "image": "themes/catalog/010.webp",
     "imageFallbacks": [
-      "themes/Sapphire%20Royale/sapphire-royale.png",
-      "themes/Sapphire%20Royale/sapphire-royale.jpg",
-      "themes/Sapphire%20Royale/sapphire-royale.jpeg",
-      "themes/Sapphire%20Royale/Sapphire%20Royale.webp",
-      "themes/Sapphire%20Royale/Sapphire%20Royale.png",
-      "themes/Sapphire%20Royale/Sapphire%20Royale.jpg",
-      "themes/Sapphire%20Royale/Sapphire%20Royale.jpeg",
-      "themes/Sapphire%20Royale/sapphire%20royale.webp",
-      "themes/Sapphire%20Royale/sapphire%20royale.png",
-      "themes/Sapphire%20Royale/sapphire%20royale.jpg",
-      "themes/Sapphire%20Royale/sapphire%20royale.jpeg",
-      "themes/Sapphire%20Royale/sapphire_royale.webp",
-      "themes/Sapphire%20Royale/sapphire_royale.png",
-      "themes/Sapphire%20Royale/sapphire_royale.jpg",
-      "themes/Sapphire%20Royale/sapphire_royale.jpeg",
-      "themes/Sapphire%20Royale/s1.webp",
-      "themes/Sapphire%20Royale/s2.webp",
-      "themes/Sapphire%20Royale/s1.png",
-      "themes/Sapphire%20Royale/s1.jpg"
+      "themes/Sapphire%20Royale/sapphire%20royale.png"
     ],
     "preview": "themes/Sapphire%20Royale/preview.webp",
     "demo": "themes/Sapphire%20Royale/index.html",
@@ -253,27 +144,9 @@
     "design": "Royal Editorial",
     "name": "Pearl Blossom",
     "category": "Editorial",
-    "image": "themes/Pearl%20Blossom/pearl-blossom.webp",
+    "image": "themes/catalog/011.webp",
     "imageFallbacks": [
-      "themes/Pearl%20Blossom/pearl-blossom.png",
-      "themes/Pearl%20Blossom/pearl-blossom.jpg",
-      "themes/Pearl%20Blossom/pearl-blossom.jpeg",
-      "themes/Pearl%20Blossom/Pearl%20Blossom.webp",
-      "themes/Pearl%20Blossom/Pearl%20Blossom.png",
-      "themes/Pearl%20Blossom/Pearl%20Blossom.jpg",
-      "themes/Pearl%20Blossom/Pearl%20Blossom.jpeg",
-      "themes/Pearl%20Blossom/pearl%20blossom.webp",
-      "themes/Pearl%20Blossom/pearl%20blossom.png",
-      "themes/Pearl%20Blossom/pearl%20blossom.jpg",
-      "themes/Pearl%20Blossom/pearl%20blossom.jpeg",
-      "themes/Pearl%20Blossom/pearl_blossom.webp",
-      "themes/Pearl%20Blossom/pearl_blossom.png",
-      "themes/Pearl%20Blossom/pearl_blossom.jpg",
-      "themes/Pearl%20Blossom/pearl_blossom.jpeg",
-      "themes/Pearl%20Blossom/s1.webp",
-      "themes/Pearl%20Blossom/s2.webp",
-      "themes/Pearl%20Blossom/s1.png",
-      "themes/Pearl%20Blossom/s1.jpg"
+      "themes/Pearl%20Blossom/pearl%20blossom.png"
     ],
     "preview": "themes/Pearl%20Blossom/preview.webp",
     "demo": "themes/Pearl%20Blossom/index.html",
@@ -285,27 +158,9 @@
     "design": "Royal Editorial",
     "name": "Ruby Opulence",
     "category": "Editorial",
-    "image": "themes/Ruby%20Opulence/ruby-opulence.webp",
+    "image": "themes/catalog/012.webp",
     "imageFallbacks": [
-      "themes/Ruby%20Opulence/ruby-opulence.png",
-      "themes/Ruby%20Opulence/ruby-opulence.jpg",
-      "themes/Ruby%20Opulence/ruby-opulence.jpeg",
-      "themes/Ruby%20Opulence/Ruby%20Opulence.webp",
-      "themes/Ruby%20Opulence/Ruby%20Opulence.png",
-      "themes/Ruby%20Opulence/Ruby%20Opulence.jpg",
-      "themes/Ruby%20Opulence/Ruby%20Opulence.jpeg",
-      "themes/Ruby%20Opulence/ruby%20opulence.webp",
-      "themes/Ruby%20Opulence/ruby%20opulence.png",
-      "themes/Ruby%20Opulence/ruby%20opulence.jpg",
-      "themes/Ruby%20Opulence/ruby%20opulence.jpeg",
-      "themes/Ruby%20Opulence/ruby_opulence.webp",
-      "themes/Ruby%20Opulence/ruby_opulence.png",
-      "themes/Ruby%20Opulence/ruby_opulence.jpg",
-      "themes/Ruby%20Opulence/ruby_opulence.jpeg",
-      "themes/Ruby%20Opulence/s1.webp",
-      "themes/Ruby%20Opulence/s2.webp",
-      "themes/Ruby%20Opulence/s1.png",
-      "themes/Ruby%20Opulence/s1.jpg"
+      "themes/Ruby%20Opulence/ruby%20opulence.png"
     ],
     "preview": "themes/Ruby%20Opulence/preview.webp",
     "demo": "themes/Ruby%20Opulence/index.html",
@@ -317,11 +172,11 @@
     "design": "Luxury Romantic",
     "name": "Champagne Éternelle",
     "category": "Luxury",
-    "image": "themes/Champagne%20%C3%89ternelle/Champagne%20%C3%89ternelle.jpg",
+    "image": "themes/catalog/013.webp",
     "imageFallbacks": [
-      "themes/Champagne%20%C3%89ternelle/q1.webp"
+      "themes/Champagne%20%C3%89ternelle/Champagne%20%C3%89ternelle.jpg"
     ],
-    "preview": "themes/Champagne%20%C3%89ternelle/Champagne%20%C3%89ternelle.jpg",
+    "preview": "themes/catalog/013.webp",
     "demo": "themes/Champagne%20%C3%89ternelle/index.html",
     "bg": "#e8d1ac",
     "fg": "#503820"
@@ -331,11 +186,11 @@
     "design": "Luxury Romantic",
     "name": "Crimson Amour",
     "category": "Luxury",
-    "image": "themes/Crimson%20Amour/Crimson%20Amour.jpg",
+    "image": "themes/catalog/014.webp",
     "imageFallbacks": [
-      "themes/Crimson%20Amour/q1.webp"
+      "themes/Crimson%20Amour/Crimson%20Amour.jpg"
     ],
-    "preview": "themes/Crimson%20Amour/Crimson%20Amour.jpg",
+    "preview": "themes/catalog/014.webp",
     "demo": "themes/Crimson%20Amour/index.html",
     "bg": "#500e22",
     "fg": "#fbd6aa"
@@ -345,11 +200,11 @@
     "design": "Luxury Romantic",
     "name": "Midnight Serenade",
     "category": "Luxury",
-    "image": "themes/Midnight%20Serenade/Midnight%20Serenade.jpg",
+    "image": "themes/catalog/015.webp",
     "imageFallbacks": [
-      "themes/Midnight%20Serenade/q1.webp"
+      "themes/Midnight%20Serenade/Midnight%20Serenade.jpg"
     ],
-    "preview": "themes/Midnight%20Serenade/Midnight%20Serenade.jpg",
+    "preview": "themes/catalog/015.webp",
     "demo": "themes/Midnight%20Serenade/index.html",
     "bg": "#131c32",
     "fg": "#fde5b7"
@@ -359,11 +214,11 @@
     "design": "Luxury Romantic",
     "name": "Rosé Lumière",
     "category": "Luxury",
-    "image": "themes/Ros%C3%A9%20Lumi%C3%A8re/Ros%C3%A9%20Lumi%C3%A8re.jpg",
+    "image": "themes/catalog/016.webp",
     "imageFallbacks": [
-      "themes/Ros%C3%A9%20Lumi%C3%A8re/q1.webp"
+      "themes/Ros%C3%A9%20Lumi%C3%A8re/Ros%C3%A9%20Lumi%C3%A8re.jpg"
     ],
-    "preview": "themes/Ros%C3%A9%20Lumi%C3%A8re/Ros%C3%A9%20Lumi%C3%A8re.jpg",
+    "preview": "themes/catalog/016.webp",
     "demo": "themes/Ros%C3%A9%20Lumi%C3%A8re/index.html",
     "bg": "#f4d6d4",
     "fg": "#622a36"
@@ -373,11 +228,11 @@
     "design": "Luxury Romantic",
     "name": "Batak Toba — Ulos Ragi",
     "category": "Luxury",
-    "image": "themes/batak%20toba%20-%20ulos%20ragi/batak%20toba%20-%20ulos%20ragi.png",
+    "image": "themes/catalog/017.webp",
     "imageFallbacks": [
-      "themes/batak%20toba%20-%20ulos%20ragi/q1.webp"
+      "themes/batak%20toba%20-%20ulos%20ragi/batak%20toba%20-%20ulos%20ragi.png"
     ],
-    "preview": "themes/batak%20toba%20-%20ulos%20ragi/batak%20toba%20-%20ulos%20ragi.png",
+    "preview": "themes/catalog/017.webp",
     "demo": "themes/batak%20toba%20-%20ulos%20ragi/index.html",
     "bg": "#481823",
     "fg": "#ffe5bc"
@@ -387,11 +242,11 @@
     "design": "Luxury Romantic",
     "name": "Emerald Marble",
     "category": "Luxury",
-    "image": "themes/emerald%20marble/emerald%20marble.png",
+    "image": "themes/catalog/018.webp",
     "imageFallbacks": [
-      "themes/emerald%20marble/q1.webp"
+      "themes/emerald%20marble/emerald%20marble.png"
     ],
-    "preview": "themes/emerald%20marble/emerald%20marble.png",
+    "preview": "themes/catalog/018.webp",
     "demo": "themes/emerald%20marble/index.html",
     "bg": "#113a30",
     "fg": "#f8dfaa"
@@ -401,11 +256,11 @@
     "design": "Luxury Romantic",
     "name": "Japanese Zen",
     "category": "Luxury",
-    "image": "themes/japanese%20zen/japanese%20zen.png",
+    "image": "themes/catalog/019.webp",
     "imageFallbacks": [
-      "themes/japanese%20zen/q1.webp"
+      "themes/japanese%20zen/japanese%20zen.png"
     ],
-    "preview": "themes/japanese%20zen/japanese%20zen.png",
+    "preview": "themes/catalog/019.webp",
     "demo": "themes/japanese%20zen/index.html",
     "bg": "#e4d9c8",
     "fg": "#39322b"
@@ -415,11 +270,11 @@
     "design": "Luxury Romantic",
     "name": "Moroccan Mosaic",
     "category": "Luxury",
-    "image": "themes/moroccan%20mosaic/moroccan%20mosaic.png",
+    "image": "themes/catalog/020.webp",
     "imageFallbacks": [
-      "themes/moroccan%20mosaic/q1.webp"
+      "themes/moroccan%20mosaic/moroccan%20mosaic.png"
     ],
-    "preview": "themes/moroccan%20mosaic/moroccan%20mosaic.png",
+    "preview": "themes/catalog/020.webp",
     "demo": "themes/moroccan%20mosaic/index.html",
     "bg": "#153d48",
     "fg": "#ffe5ad"
@@ -429,11 +284,11 @@
     "design": "Luxury Romantic",
     "name": "Velvet Obsidian",
     "category": "Luxury",
-    "image": "themes/velvet%20obsidoan/velvet%20obsidian.png",
+    "image": "themes/catalog/021.webp",
     "imageFallbacks": [
-      "themes/velvet%20obsidoan/q1.webp"
+      "themes/velvet%20obsidoan/velvet%20obsidian.png"
     ],
-    "preview": "themes/velvet%20obsidoan/velvet%20obsidian.png",
+    "preview": "themes/catalog/021.webp",
     "demo": "themes/velvet%20obsidoan/index.html",
     "bg": "#1c161e",
     "fg": "#f3d696"
