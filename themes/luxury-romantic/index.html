@@ -414,6 +414,10 @@ body:not(.lock) .floating-tools .autos{display:flex}
 #hadiah .gift-copy svg{width:20px;height:20px}
 @media(max-width:400px){#hadiah .gift-logo{width:76px;min-width:76px;padding:9px}#hadiah .gift-info b{font-size:15px}#hadiah .gift-copy{width:38px;min-width:38px}}
 
+/* FIX tombol musik — tetap dapat menerima klik pada desktop dan sentuhan di HP. */
+.floating-tools{z-index:120;pointer-events:auto}
+.floating-tools button{pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+body.lock .floating-tools{display:none!important}
 </style>
 </head>
 <body class="lock"><div id="prog"></div><canvas id="confetti"></canvas>
@@ -454,8 +458,6 @@ const CFG={
   maps:"https://maps.google.com/?q=Grand+Mutiara+Ballroom+Jakarta",
   musik:[
     "music.mp4",
-    "",
-    "",
     // "lagu2.mp3",
   ], /* daftar lagu dalam folder yang sama; format MP3 direkomendasikan */
   api:"https://script.google.com/macros/s/AKfycbw86LzM2vrA3_vOt_o2ZbzSwkXaXDzGOCoQjAv9YQVbnGcWr9wW1BxJYC_bdWSFmoxPWw/exec",                          /* isi URL Google Apps Script agar ucapan & doa tersimpan */
@@ -613,45 +615,76 @@ endingEl.style.setProperty("--ending-color",CFG.endingColor);
 /* reveal */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll(".rv").forEach(e=>io.observe(e));
-/* Buka undangan & pemutar musik — mendukung satu lagu atau playlist. */
+/* Buka undangan & kontrol musik — status manual selalu diprioritaskan. */
 const aud=$("#aud"),mus=$("#music");
 const tracks=(Array.isArray(CFG.musik)?CFG.musik:[CFG.musik]).filter(x=>typeof x==="string"&&x.trim()).map(x=>x.trim());
-let trackIndex=0,failedTracks=0,wantsMusic=false;
+let trackIndex=0,failedTracks=0,wantsMusic=false,playVersion=0;
+aud.muted=true;
 function setMusic(){
- const playing=!aud.paused&&!aud.ended;
- mus.setAttribute("aria-pressed",String(playing));
- mus.setAttribute("aria-label",playing?"Jeda musik":"Putar musik");
- $("#musicIcon").textContent=playing?"Ⅱ":"♪";
- $("#musicLabel").textContent=playing?"Jeda":"Musik";
+ mus.setAttribute("aria-pressed",String(wantsMusic));
+ mus.setAttribute("aria-label",wantsMusic?"Matikan musik":"Hidupkan musik");
+ mus.title=wantsMusic?"Matikan musik":"Hidupkan musik";
+ $("#musicIcon").textContent=wantsMusic?"Ⅱ":"♪";
+ $("#musicLabel").textContent=wantsMusic?"Jeda":"Musik";
 }
-function loadTrack(i){if(!tracks.length)return;trackIndex=(i+tracks.length)%tracks.length;aud.src=tracks[trackIndex];}
-function playMusic(){if(!tracks.length){toast("Belum ada file musik.");return;}wantsMusic=true;aud.play().catch(()=>{setMusic();});}
-aud.addEventListener("play",()=>{failedTracks=0;setMusic();});
-aud.addEventListener("pause",setMusic);
-aud.addEventListener("ended",()=>{if(wantsMusic&&tracks.length){loadTrack(trackIndex+1);playMusic();}});
-aud.addEventListener("error",()=>{
- if(!wantsMusic||!tracks.length)return;
+function loadTrack(i){
+ if(!tracks.length)return;
+ trackIndex=(i+tracks.length)%tracks.length;
+ aud.loop=tracks.length===1;
+ aud.src=tracks[trackIndex];aud.load();
+}
+function pauseMusic(){
+ wantsMusic=false;playVersion++;
+ // Mute langsung, lalu hentikan audio. Hasil play lama tidak boleh menghidupkannya lagi.
+ aud.muted=true;aud.pause();setMusic();
+}
+function failedMusic(){
+ if(!wantsMusic)return;
  failedTracks++;
- if(failedTracks<tracks.length){loadTrack(trackIndex+1);playMusic();}
- else{wantsMusic=false;setMusic();toast("Musik belum ditemukan. Periksa nama file.");}
+ if(failedTracks<tracks.length){loadTrack(trackIndex+1);playMusic();return;}
+ pauseMusic();toast("Musik belum ditemukan atau format tidak didukung.");
+}
+function playMusic(){
+ if(!tracks.length){pauseMusic();toast("Belum ada file musik.");return;}
+ wantsMusic=true;aud.muted=false;setMusic();
+ const version=++playVersion;
+ Promise.resolve(aud.play()).then(()=>{
+  if(!wantsMusic){aud.muted=true;aud.pause();}
+  if(version===playVersion)setMusic();
+ }).catch(error=>{
+  if(version!==playVersion||!wantsMusic)return;
+  if(error&&error.name==="NotAllowedError"){pauseMusic();toast("Ketuk Musik untuk memutar lagu.");return;}
+  if(error&&error.name==="AbortError"){pauseMusic();return;}
+  failedMusic();
+ });
+}
+aud.addEventListener("play",()=>{if(!wantsMusic){aud.muted=true;aud.pause();}});
+aud.addEventListener("playing",()=>{if(wantsMusic){failedTracks=0;setMusic();}else{aud.muted=true;aud.pause();}});
+aud.addEventListener("pause",setMusic);
+aud.addEventListener("ended",()=>{
+ if(!wantsMusic)return;
+ loadTrack(trackIndex+1);playMusic();
 });
+aud.addEventListener("error",()=>{if(wantsMusic&&aud.error)failedMusic();});
 $("#open").onclick=()=>{
  launchConfetti();$("#cover").classList.add("hide");$("#cover").setAttribute("aria-hidden","true");
  document.body.classList.remove("lock");$("#dock").classList.add("on");
  window.scrollTo({top:0,behavior:"instant"});
  if(tracks.length){failedTracks=0;loadTrack(0);playMusic();}
 };
-mus.onclick=()=>{
- if(!aud.paused){wantsMusic=false;aud.pause();return;}
+mus.addEventListener("click",e=>{
+ e.preventDefault();e.stopPropagation();
+ if(wantsMusic||!aud.paused){pauseMusic();return;}
  if(!tracks.length){toast("Belum ada file musik.");return;}
- if(!aud.getAttribute("src")||failedTracks>=tracks.length){failedTracks=0;loadTrack(0);}
+ if(!aud.getAttribute("src")||aud.error||failedTracks>=tracks.length){failedTracks=0;loadTrack(trackIndex);}
  playMusic();
-};
+});
 $("#replay").onclick=()=>{
- astop();wantsMusic=false;aud.pause();window.scrollTo({top:0,behavior:"instant"});
+ astop();pauseMusic();window.scrollTo({top:0,behavior:"instant"});
  $("#cover").classList.remove("hide");$("#cover").removeAttribute("aria-hidden");
  document.body.classList.add("lock");$("#dock").classList.remove("on");
 };
+setMusic();
 /* hitung mundur */
 const tgt=new Date(CFG.tanggal).getTime();
 (function tick(){const d=tgt-Date.now(),el=$("#cd");
