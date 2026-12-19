@@ -3,7 +3,7 @@
     "id": "001",
     "design": "Luxury Romantic",
     "name": "Joglo Pawiwahan",
-    "category": "Signature",
+    "category": "Luxury",
     "image": "themes/luxury-romantic/s2.jpg",
     "preview": "themes/luxury-romantic/preview.webp",
     "demo": "themes/luxury-romantic/index.html",
@@ -311,5 +311,131 @@
     "demo": "themes/Ruby%20Opulence/index.html",
     "bg": "#521d2a",
     "fg": "#f2d5a0"
+  },
+  {
+    "id": "013",
+    "design": "Luxury Romantic",
+    "name": "Champagne Éternelle",
+    "category": "Luxury",
+    "image": "themes/Champagne%20%C3%89ternelle/Champagne%20%C3%89ternelle.jpg",
+    "imageFallbacks": [
+      "themes/Champagne%20%C3%89ternelle/q1.webp"
+    ],
+    "preview": "themes/Champagne%20%C3%89ternelle/Champagne%20%C3%89ternelle.jpg",
+    "demo": "themes/Champagne%20%C3%89ternelle/index.html",
+    "bg": "#e8d1ac",
+    "fg": "#503820"
+  },
+  {
+    "id": "014",
+    "design": "Luxury Romantic",
+    "name": "Crimson Amour",
+    "category": "Luxury",
+    "image": "themes/Crimson%20Amour/Crimson%20Amour.jpg",
+    "imageFallbacks": [
+      "themes/Crimson%20Amour/q1.webp"
+    ],
+    "preview": "themes/Crimson%20Amour/Crimson%20Amour.jpg",
+    "demo": "themes/Crimson%20Amour/index.html",
+    "bg": "#500e22",
+    "fg": "#fbd6aa"
+  },
+  {
+    "id": "015",
+    "design": "Luxury Romantic",
+    "name": "Midnight Serenade",
+    "category": "Luxury",
+    "image": "themes/Midnight%20Serenade/Midnight%20Serenade.jpg",
+    "imageFallbacks": [
+      "themes/Midnight%20Serenade/q1.webp"
+    ],
+    "preview": "themes/Midnight%20Serenade/Midnight%20Serenade.jpg",
+    "demo": "themes/Midnight%20Serenade/index.html",
+    "bg": "#131c32",
+    "fg": "#fde5b7"
+  },
+  {
+    "id": "016",
+    "design": "Luxury Romantic",
+    "name": "Rosé Lumière",
+    "category": "Luxury",
+    "image": "themes/Ros%C3%A9%20Lumi%C3%A8re/Ros%C3%A9%20Lumi%C3%A8re.jpg",
+    "imageFallbacks": [
+      "themes/Ros%C3%A9%20Lumi%C3%A8re/q1.webp"
+    ],
+    "preview": "themes/Ros%C3%A9%20Lumi%C3%A8re/Ros%C3%A9%20Lumi%C3%A8re.jpg",
+    "demo": "themes/Ros%C3%A9%20Lumi%C3%A8re/index.html",
+    "bg": "#f4d6d4",
+    "fg": "#622a36"
+  },
+  {
+    "id": "017",
+    "design": "Luxury Romantic",
+    "name": "Batak Toba — Ulos Ragi",
+    "category": "Luxury",
+    "image": "themes/batak%20toba%20-%20ulos%20ragi/batak%20toba%20-%20ulos%20ragi.png",
+    "imageFallbacks": [
+      "themes/batak%20toba%20-%20ulos%20ragi/q1.webp"
+    ],
+    "preview": "themes/batak%20toba%20-%20ulos%20ragi/batak%20toba%20-%20ulos%20ragi.png",
+    "demo": "themes/batak%20toba%20-%20ulos%20ragi/index.html",
+    "bg": "#481823",
+    "fg": "#ffe5bc"
+  },
+  {
+    "id": "018",
+    "design": "Luxury Romantic",
+    "name": "Emerald Marble",
+    "category": "Luxury",
+    "image": "themes/emerald%20marble/emerald%20marble.png",
+    "imageFallbacks": [
+      "themes/emerald%20marble/q1.webp"
+    ],
+    "preview": "themes/emerald%20marble/emerald%20marble.png",
+    "demo": "themes/emerald%20marble/index.html",
+    "bg": "#113a30",
+    "fg": "#f8dfaa"
+  },
+  {
+    "id": "019",
+    "design": "Luxury Romantic",
+    "name": "Japanese Zen",
+    "category": "Luxury",
+    "image": "themes/japanese%20zen/japanese%20zen.png",
+    "imageFallbacks": [
+      "themes/japanese%20zen/q1.webp"
+    ],
+    "preview": "themes/japanese%20zen/japanese%20zen.png",
+    "demo": "themes/japanese%20zen/index.html",
+    "bg": "#e4d9c8",
+    "fg": "#39322b"
+  },
+  {
+    "id": "020",
+    "design": "Luxury Romantic",
+    "name": "Moroccan Mosaic",
+    "category": "Luxury",
+    "image": "themes/moroccan%20mosaic/moroccan%20mosaic.png",
+    "imageFallbacks": [
+      "themes/moroccan%20mosaic/q1.webp"
+    ],
+    "preview": "themes/moroccan%20mosaic/moroccan%20mosaic.png",
+    "demo": "themes/moroccan%20mosaic/index.html",
+    "bg": "#153d48",
+    "fg": "#ffe5ad"
+  },
+  {
+    "id": "021",
+    "design": "Luxury Romantic",
+    "name": "Velvet Obsidian",
+    "category": "Luxury",
+    "image": "themes/velvet%20obsidoan/velvet%20obsidian.png",
+    "imageFallbacks": [
+      "themes/velvet%20obsidoan/q1.webp"
+    ],
+    "preview": "themes/velvet%20obsidoan/velvet%20obsidian.png",
+    "demo": "themes/velvet%20obsidoan/index.html",
+    "bg": "#1c161e",
+    "fg": "#f3d696"
   }
 ]
