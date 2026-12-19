@@ -525,7 +525,7 @@ $("#app").innerHTML=`
     The most beautiful gift you can give us
   </p>
 
-  <button class="btn fill" id="showGift" type="button" aria-expanded="false" aria-controls="giftAccounts">Buka Wedding Gift</button>
+  <button class="btn fill" id="showGift" type="button" aria-expanded="false" aria-controls="giftAccounts">Wedding Gift</button>
 
   <div id="giftAccounts" class="gift-accounts" hidden>
     ${CFG.rek.map(r=>`
@@ -691,7 +691,7 @@ $("#showGift").onclick=function(){
  const accounts=$("#giftAccounts"),show=accounts.hidden;
  accounts.hidden=!show;
  this.setAttribute("aria-expanded",String(show));
- this.textContent=show?"Tutup Wedding Gift":"Buka Wedding Gift";
+ this.textContent=show?"Wedding Gift":"Wedding Gift";
  if(show)accounts.querySelectorAll(".rv").forEach(el=>el.classList.add("in"));
 };
 /* salin */
