@@ -1,3 +1,5 @@
+
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -385,6 +387,33 @@ body:not(.lock) .floating-tools .autos{display:flex}
 @media(prefers-reduced-motion:reduce){body:not(.lock) .floating-tools .autos{display:flex!important}}
 @media(max-width:350px){.floating-tools{bottom:calc(82px + env(safe-area-inset-bottom,0px))}.floating-tools .music,.floating-tools .autos{width:70px;font-size:11px}}
 
+
+/* RSVP & Wedding Gift — Sapphire reference */
+#rsvp{background:linear-gradient(#130e0a70,#130e0a80),var(--rsvpimg,var(--bgimg,none)) center/cover no-repeat,#231a12}
+#rsvp .wish-form input,#rsvp .wish-form textarea,#rsvp .wish-form select{background:#ffffff09;border:1px solid #ffffff99;color:#fff;border-radius:0;padding:14px;font:400 15px/1.5 Jost,sans-serif;width:100%;margin:0}
+#rsvp .wish-form textarea{min-height:158px}
+#rsvp .wish-form select{color-scheme:light;min-height:51px}
+#rsvp .wish-form select option{background:#faf9f5;color:#302820}
+#rsvp .wish-form select option:disabled{color:#777}
+#hadiah{background:linear-gradient(#fff8,#fff8),var(--bgimg,none) center/cover no-repeat,#e8ddcb;color:#302820;padding:48px clamp(16px,5vw,30px) 36px}
+#hadiah .gift-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid #8d795f66;padding-bottom:18px;margin-bottom:35px;text-align:left}
+#hadiah .gift-heading h2{font:400 clamp(34px,8vw,60px)/1.1 Georgia,serif;margin:0;color:#302820}
+#hadiah .gift-heading h2::after,#hadiah .gift-title::after{display:none}
+#hadiah .gift-heading small{font-size:11px;color:#69563f;white-space:nowrap}
+#hadiah .gift-title{font:400 36px/1.2 Georgia,serif;margin:0 0 12px;color:#302820}
+#hadiah .gift-subtitle{color:#302820;font-weight:400;line-height:1.85;margin:12px auto 24px;max-width:560px}
+#hadiah #showGift{background:transparent;border:1px solid #44382c;color:#302820;border-radius:0;text-transform:none;letter-spacing:0;padding:9px 22px;font-size:15px;box-shadow:none}
+#hadiah #showGift::after{display:none}
+#hadiah .gift-accounts{max-width:560px;margin:24px auto 0;gap:12px}
+#hadiah .gift-card{border-radius:22px;background:rgba(35,31,29,.82);min-height:82px;box-shadow:none}
+#hadiah .gift-logo{width:100px;min-width:100px;height:88px;padding:14px}
+#hadiah .gift-info{padding:10px 12px;gap:2px}
+#hadiah .gift-info b{font-size:18px;letter-spacing:0;font-weight:700}
+#hadiah .gift-info span{font-size:13px;color:white}
+#hadiah .gift-copy{width:48px;min-width:48px}
+#hadiah .gift-copy svg{width:20px;height:20px}
+@media(max-width:400px){#hadiah .gift-logo{width:76px;min-width:76px;padding:9px}#hadiah .gift-info b{font-size:15px}#hadiah .gift-copy{width:38px;min-width:38px}}
+
 </style>
 </head>
 <body class="lock"><div id="prog"></div><canvas id="confetti"></canvas>
@@ -511,6 +540,7 @@ $("#app").innerHTML=`
  <form id="f2" class="wish-form">
   <label class="sr-only" for="n2">Nama Anda</label><input id="n2" name="nama" type="text" placeholder="Nama Anda" maxlength="60" required autocomplete="name">
   <label class="sr-only" for="u2">Ucapan &amp; doa</label><textarea id="u2" name="ucapan" placeholder="Tuliskan ucapan &amp; doa" rows="5" required maxlength="500"></textarea>
+  <label class="sr-only" for="attendance">Konfirmasi kehadiran</label><select id="attendance" name="kehadiran" required><option value="" disabled selected>Konfirmasi kehadiran</option><option value="Hadir">Hadir</option><option value="Tidak Hadir">Tidak Hadir</option></select>
   <button class="btn fill" type="submit">Kirim Ucapan &amp; Doa</button>
  </form>
  <p id="wishStatus" class="wish-status" role="status" aria-live="polite"></p>
@@ -518,14 +548,14 @@ $("#app").innerHTML=`
 </section>
 
 <section id="hadiah">
-  <p class="eyebrow">Tanpa Mengurangi Rasa Hormat</p>
-  <h2 class="gold">Wedding Gift</h2>
+  <div class="gift-heading"><h2>Tanda Kasih.</h2><small>06 / Hadiah</small></div>
+  <h2 class="gift-title">Wedding Gift</h2>
 
   <p class="gift-subtitle">
-    The most beautiful gift you can give us
+    Kehadiran dan doa restu Anda merupakan hadiah terindah bagi kami. Apabila berkenan memberikan tanda kasih, Anda dapat mengirimkannya melalui rekening berikut. Terima kasih atas segala kebaikan dan kasih sayang Anda.
   </p>
 
-  <button class="btn fill" id="showGift" type="button" aria-expanded="false" aria-controls="giftAccounts">Wedding Gift</button>
+  <button class="btn fill" id="showGift" type="button" aria-expanded="false" aria-controls="giftAccounts">✧ Kirim Hadiah</button>
 
   <div id="giftAccounts" class="gift-accounts" hidden>
     ${CFG.rek.map(r=>`
@@ -538,7 +568,6 @@ $("#app").innerHTML=`
         </div>
 
         <div class="gift-info">
-          <small>${esc(r.l)}</small>
           <b>${esc(r.no)}</b>
           <span>${esc(r.an)}</span>
         </div>
@@ -635,7 +664,7 @@ const gi=()=>N?Math.min(N-1,Math.round(gal.scrollLeft/(gal.firstElementChild.off
 gal.onscroll=()=>{$("#gn").textContent=`${String(gi()+1).padStart(2,"0")} / ${String(N).padStart(2,"0")}`};
 $("#gp").onclick=()=>gal.scrollBy({left:-gal.clientWidth*.7,behavior:"smooth"});
 $("#gx").onclick=()=>gal.scrollBy({left:gal.clientWidth*.7,behavior:"smooth"});
-/* UCAPAN & DOA SAJA: tidak menerima atau menampilkan status kehadiran. */
+/* RSVP: status kehadiran dikirim ke server, tidak ditampilkan pada daftar doa. */
 const wishKey="vowelle-luxury-wishes:"+location.pathname;
 let localWishes=[],remoteWishes=[];
 try{const saved=JSON.parse(localStorage.getItem(wishKey)||"[]");if(Array.isArray(saved))localWishes=saved.filter(x=>x&&typeof x.n==="string"&&typeof x.t==="string");}catch{}
@@ -660,13 +689,13 @@ function kirim(data,saved){
   .catch(()=>setWishStatus(prefix+"; belum tersinkron ke server."));
 }
 $("#f2").onsubmit=e=>{
- e.preventDefault();const n=$("#n2").value.trim(),t=$("#u2").value.trim();
- if(!n||!t){setWishStatus("Mohon isi nama dan ucapan.");return;}
- localWishes.unshift({n,t,s:"Doa"});let saved=true;
+ e.preventDefault();const n=$("#n2").value.trim(),t=$("#u2").value.trim(),kehadiran=$("#attendance").value;
+ if(!n||!t||!kehadiran){setWishStatus("Mohon isi nama dan ucapan.");return;}
+ localWishes.unshift({n,t,s:"Doa",kehadiran});let saved=true;
  try{localStorage.setItem(wishKey,JSON.stringify(localWishes));}catch{saved=false;}
  draw();e.target.reset();
  setWishStatus(saved?"Ucapan tersimpan di perangkat ini.":"Ucapan tampil di sesi ini; perangkat tidak mengizinkan penyimpanan.");
- if(CFG.api)kirim({tipe:"ucapan",nama:n,ucapan:t},saved);
+ if(CFG.api)kirim({tipe:"ucapan",nama:n,ucapan:t,kehadiran},saved);
 };
 window.__ld=function(d){
  if(!d||!Array.isArray(d.msgs))return;
@@ -691,7 +720,7 @@ $("#showGift").onclick=function(){
  const accounts=$("#giftAccounts"),show=accounts.hidden;
  accounts.hidden=!show;
  this.setAttribute("aria-expanded",String(show));
- this.textContent=show?"Wedding Gift":"Wedding Gift";
+ this.textContent="✧ Kirim Hadiah";
  if(show)accounts.querySelectorAll(".rv").forEach(el=>el.classList.add("in"));
 };
 /* salin */
