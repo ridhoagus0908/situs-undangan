@@ -15,6 +15,7 @@
 .side .subbrand{margin-bottom:30px}.nav-icon{font-size:20px}.top .top-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.hero{padding:25px 28px;background:linear-gradient(115deg,#eee3c9,#fcf8ee)}
 .hero p{max-width:630px}.metric strong{font-size:34px;font-variant-numeric:tabular-nums}.panel+.panel{margin-top:16px}.metric .hint{line-height:1.3}.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}.toolbar input{flex:1;min-width:170px}.toolbar select{width:auto;max-width:100%}th,td{vertical-align:middle}td:last-child{white-space:normal}.namecell{max-width:260px}.namecell small{display:block;font-weight:400}.statusline{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.action-row{display:flex;gap:6px;flex-wrap:wrap}.action-row .btn{padding:7px 10px;min-height:34px;font-size:12px}.pill.gray{background:#eeeef0;color:#6b6a70}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.wide{grid-column:1/-1}.form-grid .field{margin:0}dialog{max-height:90vh;margin:auto;width:min(690px,calc(100% - 26px));padding:0;border:1px solid var(--line);border-radius:18px;color:var(--ink);background:white;box-shadow:0 25px 70px #0003;overflow:auto}dialog::backdrop{background:#14221bb5;backdrop-filter:blur(2px)}.dialog-head{display:flex;justify-content:space-between;gap:12px;padding:21px 25px;border-bottom:1px solid var(--line);position:sticky;top:0;background:white;z-index:2}.dialog-head .btn{height:38px;min-height:38px;padding:7px 12px}.dialog-body{padding:22px 25px}.dialog-foot{display:flex;justify-content:flex-end;gap:9px;padding:16px 25px;border-top:1px solid var(--line);background:#faf9f5}.form-tip{font-size:12px;margin-top:5px;display:block;color:var(--muted)}input:read-only{background:#f2f1ec;color:#757970}.empty-account{margin-top:18px}.pill.nodot:before{display:none}.table-sub{font-size:12px;color:var(--muted)}.inline-meta{display:block;margin-top:4px}.rsvp-scroll{max-height:650px;overflow:auto}.rsvp-scroll th{position:sticky;top:0}.notice-strip{padding:12px 15px;border:1px solid #e9e2d0;border-radius:9px;background:#fcfaf3;color:#655b43;font-size:13px;margin-bottom:16px}.card-number{font-size:20px;font-weight:600}
 @media(max-width:720px){.form-grid{grid-template-columns:1fr}.dialog-body,.dialog-head,.dialog-foot{padding:16px}.top .top-actions{width:100%}.top .top-actions .btn{flex:1}.hero{padding:19px}.metric strong{font-size:27px}.toolbar select{width:100%}.side .subbrand{margin-bottom:15px}}
+.ord-money{color:var(--green);font-size:clamp(19px,2.6vw,32px)!important;overflow-wrap:anywhere}#orders .grid{margin:16px 0}#orderEditor .notice-strip{margin-top:14px}#orders .action-row{align-items:center}
 </style></head>
 <body>
 <section class="login" id="login">
@@ -30,6 +31,7 @@
  <aside class="side"><div class="brand">VOWELLE</div><div class="subbrand">ADMIN DASHBOARD</div>
  <nav aria-label="Menu admin">
  <button class="nav" data-page="overview" aria-current="page"><span class="nav-icon">▦</span> Ringkasan</button>
+ <button class="nav" data-page="orders"><span class="nav-icon">▧</span> Pesanan</button>
  <button class="nav" data-page="weddings"><span class="nav-icon">▤</span> Undangan</button>
  <button class="nav" data-page="customers"><span class="nav-icon">◎</span> Pelanggan</button>
  <button class="nav" data-page="rsvp"><span class="nav-icon">♡</span> RSVP &amp; doa</button>
@@ -51,7 +53,21 @@
  <div class="row-label"><span>Kedaluwarsa</span><strong id="expiredCount">—</strong></div><div class="meter"><span class="no" id="expiredBar"></span></div></div>
  <div class="panel"><div class="section-head"><h2>Undangan terbaru</h2></div><div id="latest" class="recent-log"></div></div></div>
  </section>
- <section class="page" id="weddings" hidden>
+ <section class="page" id="orders" hidden>
+<div class="hero"><div><div class="eyebrow">VOWELLE Studio</div><h2>Pesanan &amp; pendapatan</h2><p>Catat pesanan WhatsApp dan konfirmasi pembayaran yang benar-benar diterima.</p></div><button class="btn primary" id="newOrder">+ Pesanan baru</button></div>
+<div class="grid">
+ <article class="metric"><div class="muted">Total pesanan</div><strong id="ordTotal">—</strong><div class="hint">Seluruh catatan</div></article>
+ <article class="metric"><div class="muted">Pendapatan bulan ini</div><strong id="ordMonth" class="ord-money">—</strong><div class="hint">Status lunas · WIB</div></article>
+ <article class="metric"><div class="muted">Pendapatan hari ini</div><strong id="ordToday" class="ord-money">—</strong><div class="hint">Status lunas · WIB</div></article>
+ <article class="metric"><div class="muted">Dalam pengerjaan</div><strong id="ordWorking">—</strong><div class="hint">Pesanan diproses</div></article>
+</div>
+<div class="panel"><div class="section-head"><div><h2>Daftar pesanan</h2><p class="muted" id="ordAllRevenue">Total penerimaan —</p></div><div class="action-row"><button class="btn" id="reloadOrders">↻ Muat ulang</button><button class="btn" id="exportOrders" disabled>Unduh Excel</button></div></div>
+<p class="message" id="ordersStatus" role="status"></p>
+<div class="toolbar"><input id="orderSearch" type="search" placeholder="Cari nomor, nama, tema, WhatsApp…" aria-label="Cari pesanan"><select id="orderPayFilter" aria-label="Filter pembayaran"><option value="">Semua pembayaran</option><option value="unpaid">Belum lunas</option><option value="paid">Lunas</option><option value="refunded">Dikembalikan</option></select><select id="orderWorkFilter" aria-label="Filter pengerjaan"><option value="">Semua pengerjaan</option><option value="pending">Menunggu</option><option value="in_progress">Dikerjakan</option><option value="completed">Selesai</option><option value="cancelled">Dibatalkan</option></select></div>
+<p class="count" id="ordersCount"></p>
+<div class="tablewrap"><table><thead><tr><th>Pesanan / pelanggan</th><th>Tema &amp; paket</th><th>Harga</th><th>Pembayaran</th><th>Pengerjaan</th><th>Tindakan</th></tr></thead><tbody id="orderRows"></tbody></table></div></div>
+</section>
+<section class="page" id="weddings" hidden>
  <div class="panel"><div class="section-head"><div><h2>Daftar undangan</h2><p class="muted">Buat pernikahan baru, hubungkan akun, dan atur status RSVP.</p></div></div>
  <div class="notice-strip">Status Aktif mengizinkan RSVP pada undangan yang sudah terintegrasi. Draf dan Kedaluwarsa menghentikan RSVP, tetapi tidak menyembunyikan halaman HTML yang telah dipublikasikan.</div>
  <div class="toolbar"><input id="weddingSearch" type="search" placeholder="Cari pasangan, kode, tema, email…" aria-label="Cari undangan"><select id="statusFilter" aria-label="Filter status"><option value="">Semua status</option><option value="draft">Draf</option><option value="active">Aktif</option><option value="expired">Kedaluwarsa</option></select></div><p id="weddingCount" class="count" style="margin-bottom:9px"></p>
@@ -79,16 +95,30 @@
  <div class="field wide"><label for="url">URL undangan</label><input id="url" type="url" maxlength="2048" placeholder="https://nama-pasangan.vercel.app/"><small class="form-tip">Isi setelah undangan pelanggan dipublikasikan. URL ini digunakan untuk generator link tamu.</small></div>
  </div><div class="notice-strip" style="margin-top:18px;margin-bottom:0">Menyimpan data di sini tidak otomatis membuat file HTML atau mempublikasikan undangan. Gunakan kode undangan yang sama di template RSVP.</div><p id="editorStatus" class="message" role="status" style="margin-top:14px"></p></div>
  <div class="dialog-foot"><button class="btn" id="cancelEditor" type="button">Batal</button><button class="btn primary" id="saveWedding" type="submit">Simpan undangan</button></div></form></dialog>
+<dialog id="orderEditor"><form id="orderEditForm"><div class="dialog-head"><div><div class="eyebrow">Pesanan VOWELLE</div><h2 id="orderEditorTitle">Pesanan baru</h2></div><button class="btn" id="closeOrder" type="button" aria-label="Tutup">✕</button></div><div class="dialog-body"><div class="form-grid">
+<div class="field"><label for="ordCustomer">Nama pemesan</label><input id="ordCustomer" required maxlength="120"></div>
+<div class="field"><label for="ordWA">WhatsApp</label><input id="ordWA" type="tel" required maxlength="30" placeholder="628123456789"></div>
+<div class="field wide"><label for="ordCouple">Nama pasangan</label><input id="ordCouple" required maxlength="200" placeholder="Nama &amp; Nama"></div>
+<div class="field wide"><label for="ordTheme">Tema</label><select id="ordTheme" required></select></div>
+<div class="field"><label for="ordCategory">Koleksi</label><input id="ordCategory" readonly></div>
+<div class="field"><label for="ordPhoto">Paket</label><select id="ordPhoto"><option value="yes">Dengan foto</option><option value="no">Tanpa foto</option></select></div>
+<div class="field"><label for="ordPayment">Pembayaran</label><select id="ordPayment"><option value="unpaid">Belum lunas</option><option value="paid">Lunas</option><option value="refunded">Dikembalikan</option></select></div>
+<div class="field"><label for="ordPaidDate">Tanggal pembayaran (WIB)</label><input id="ordPaidDate" type="date"></div>
+<div class="field"><label for="ordWork">Pengerjaan</label><select id="ordWork"><option value="pending">Menunggu</option><option value="in_progress">Dikerjakan</option><option value="completed">Selesai</option><option value="cancelled">Dibatalkan</option></select></div>
+<div class="field"><label for="ordWedding">Undangan terhubung (opsional)</label><select id="ordWedding"></select></div>
+<div class="field wide"><label for="ordNotes">Catatan admin</label><textarea id="ordNotes" rows="3" maxlength="2000" placeholder="Permintaan khusus, metode pembayaran, dll."></textarea></div>
+</div><div class="notice-strip">Total pesanan <strong id="ordPrice">—</strong>. Tandai lunas hanya setelah pembayaran diterima. Dikembalikan berarti pengembalian dana telah dilakukan secara manual.</div><p id="orderEditorStatus" class="message" role="status"></p></div><div class="dialog-foot"><button type="button" class="btn" id="cancelOrder">Batal</button><button type="submit" class="btn primary" id="saveOrder">Simpan pesanan</button></div></form></dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 'use strict';
 const SUPABASE_URL='https://dawsjkhldqagxlzgbefx.supabase.co';
 const SUPABASE_KEY='sb_publishable_bM962LEm_shs0GebmkC3YQ_SYZBUNPU';
-const THEMES=["Joglo Pawiwahan", "Royal Palace", "Cinematic Love", "Botanical Élysée", "Sakura Moonlight", "Royal Champagne", "Midnight Elegance", "Eternal Romance", "Emerald Majesty", "Sapphire Royale", "Pearl Blossom", "Ruby Opulence", "Champagne Éternelle", "Crimson Amour", "Midnight Serenade", "Rosé Lumière", "Batak Toba — Ulos Ragi", "Emerald Marble", "Japanese Zen", "Moroccan Mosaic", "Velvet Obsidian", "Ivory Dawn", "Velvet Nocturne", "Puspa Kencana", "Blush Rhapsody", "Golden Waltz", "Senandung Toba", "Sakura Serenade", "Lavender Moon", "Evergreen Vows"];
+const THEMES=["Joglo Pawiwahan", "Royal Palace", "Cinematic Love", "Botanical Élysée", "Sakura Moonlight", "Royal Champagne", "Midnight Elegance", "Eternal Romance", "Emerald Majesty", "Sapphire Royale", "Pearl Blossom", "Ruby Opulence", "Champagne Éternelle", "Crimson Amour", "Midnight Serenade", "Rosé Lumière", "Batak Toba — Ulos Ragi", "Emerald Marble", "Japanese Zen", "Moroccan Mosaic", "Velvet Obsidian"];
 const $=id=>document.getElementById(id);
 const el=(tag,text='',cls='')=>{const n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;return n};
 const db=window.supabase?.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{storageKey:'vowelle-admin-auth',persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
-const labels={overview:'Ringkasan',weddings:'Undangan',customers:'Pelanggan',rsvp:'RSVP & doa'};
+const ORDER_THEMES=[{"name": "Joglo Pawiwahan", "category": "Luxury"}, {"name": "Royal Palace", "category": "Editorial"}, {"name": "Cinematic Love", "category": "Cinematic"}, {"name": "Botanical Élysée", "category": "Editorial"}, {"name": "Sakura Moonlight", "category": "Editorial"}, {"name": "Royal Champagne", "category": "Editorial"}, {"name": "Midnight Elegance", "category": "Editorial"}, {"name": "Eternal Romance", "category": "Editorial"}, {"name": "Emerald Majesty", "category": "Editorial"}, {"name": "Sapphire Royale", "category": "Editorial"}, {"name": "Pearl Blossom", "category": "Editorial"}, {"name": "Ruby Opulence", "category": "Editorial"}, {"name": "Champagne Éternelle", "category": "Luxury"}, {"name": "Crimson Amour", "category": "Luxury"}, {"name": "Midnight Serenade", "category": "Luxury"}, {"name": "Rosé Lumière", "category": "Luxury"}, {"name": "Batak Toba — Ulos Ragi", "category": "Luxury"}, {"name": "Emerald Marble", "category": "Luxury"}, {"name": "Japanese Zen", "category": "Luxury"}, {"name": "Moroccan Mosaic", "category": "Luxury"}, {"name": "Velvet Obsidian", "category": "Luxury"}, {"name": "Ivory Dawn", "category": "Cinematic"}, {"name": "Velvet Nocturne", "category": "Cinematic"}, {"name": "Puspa Kencana", "category": "Cinematic"}, {"name": "Blush Rhapsody", "category": "Cinematic"}, {"name": "Golden Waltz", "category": "Cinematic"}, {"name": "Senandung Toba", "category": "Cinematic"}, {"name": "Ombak Senja", "category": "Cinematic"}, {"name": "Lavender Moon", "category": "Cinematic"}, {"name": "Evergreen Vows", "category": "Cinematic"}];
+const labels={overview:'Ringkasan',orders:'Pesanan',weddings:'Undangan',customers:'Pelanggan',rsvp:'RSVP & doa'};
 const statusNames={draft:'Draf',active:'Aktif',expired:'Kedaluwarsa'};
 const state={user:null,ready:false,weddings:[],customers:[],rows:[],page:'overview',authRev:0,loadRev:0,rsvpRev:0,rsvpId:null,rsvpReady:false,rsvpPage:0,editorId:null,saving:false,loading:false,loadingRsvp:false};
 const dateFormat=new Intl.DateTimeFormat('id-ID',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Jakarta'});
@@ -102,10 +132,10 @@ function badge(value,text){return el('span',text||value||'—','pill '+(['active
 function initial(n){return (String(n||'T').trim()[0]||'T').toUpperCase()}
 function couple(w){return [w?.bride_name,w?.groom_name].filter(Boolean).join(' & ')||'Undangan'}
 function match(q,...values){return values.some(v=>String(v??'').toLocaleLowerCase('id-ID').includes(q))}
-function showPage(page){if(!labels[page])return;state.page=page;Object.keys(labels).forEach(p=>$(p).hidden=p!==page);document.querySelectorAll('[data-page]').forEach(b=>b.dataset.page===page?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));$('pageTitle').textContent=labels[page];if(page==='rsvp'&&state.rsvpId&&!state.rsvpReady&&!state.loadingRsvp)loadRsvp()}
+function showPage(page){if(!labels[page])return;state.page=page;Object.keys(labels).forEach(p=>$(p).hidden=p!==page);document.querySelectorAll('[data-page]').forEach(b=>b.dataset.page===page?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));$('pageTitle').textContent=labels[page];if(page==='rsvp'&&state.rsvpId&&!state.rsvpReady&&!state.loadingRsvp)loadRsvp();if(page==='orders'&&!orderState.ready&&!orderState.loading)loadOrders()}
 function button(text,fn,cls='btn'){const b=el('button',text,cls);b.type='button';b.onclick=fn;return b}
 function emptyRow(body,num,message){const tr=el('tr'),td=el('td',message,'empty');td.colSpan=num;tr.append(td);body.append(tr)}
-function clearData(){state.authRev++;state.loadRev++;state.rsvpRev++;state.user=null;state.ready=false;state.weddings=[];state.customers=[];state.rows=[];state.rsvpReady=false;state.rsvpId=null;state.rsvpPage=0;state.saving=false;state.loading=false;state.loadingRsvp=false;state.editorId=null;if($('editor').open)$('editor').close();$('weddingForm').reset();$('owner').replaceChildren();$('workspace').hidden=true;$('account').textContent='';$('password').value='';$('weddingSearch').value='';$('statusFilter').value='';$('customerSearch').value='';$('rsvpSearch').value='';$('attendanceFilter').value='';say('appStatus');say('rsvpStatus');say('editorStatus');renderAll();showPage('overview')}
+function clearData(){state.authRev++;resetOrders();state.loadRev++;state.rsvpRev++;state.user=null;state.ready=false;state.weddings=[];state.customers=[];state.rows=[];state.rsvpReady=false;state.rsvpId=null;state.rsvpPage=0;state.saving=false;state.loading=false;state.loadingRsvp=false;state.editorId=null;if($('editor').open)$('editor').close();$('weddingForm').reset();$('owner').replaceChildren();$('workspace').hidden=true;$('account').textContent='';$('password').value='';$('weddingSearch').value='';$('statusFilter').value='';$('customerSearch').value='';$('rsvpSearch').value='';$('attendanceFilter').value='';say('appStatus');say('rsvpStatus');say('editorStatus');renderAll();showPage('overview')}
 function loginView(msg='',kind=''){clearData();$('app').hidden=true;$('login').hidden=false;$('loginBtn').disabled=!db;$('loginBtn').textContent='Masuk ke dashboard';say('loginStatus',msg,kind)}
 async function enter(session){
  if(!session?.user){loginView();return}
@@ -219,12 +249,113 @@ function workbook(rows){const x='<?xml version="1.0" encoding="UTF-8" standalone
  return zip({'[Content_Types].xml':x+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>','_rels/.rels':x+'<Relationships xmlns="'+pkg+'"><Relationship Id="rId1" Type="'+rel+'/officeDocument" Target="xl/workbook.xml"/></Relationships>','xl/workbook.xml':x+'<workbook xmlns="'+schema+'" xmlns:r="'+rel+'"><sheets><sheet name="RSVP" sheetId="1" r:id="rId1"/></sheets></workbook>','xl/_rels/workbook.xml.rels':x+'<Relationships xmlns="'+pkg+'"><Relationship Id="rId1" Type="'+rel+'/worksheet" Target="worksheets/sheet1.xml"/></Relationships>','xl/worksheets/sheet1.xml':x+'<worksheet xmlns="'+schema+'"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols><col min="1" max="1" width="30" customWidth="1"/><col min="2" max="2" width="18" customWidth="1"/><col min="3" max="3" width="65" customWidth="1"/><col min="4" max="4" width="30" customWidth="1"/></cols><sheetData>'+sheet+'</sheetData><autoFilter ref="A1:D'+rows.length+'"/></worksheet>'})
 }
 function exportRsvp(){if(!state.rsvpReady)return;const w=state.weddings.find(w=>w.id===state.rsvpId);if(!w)return;const data=[['Nama tamu','Kehadiran','Ucapan & doa','Waktu (WIB)'],...state.rows.map(r=>[r.guest_name,r.attendance,r.message,fmt(r.created_at)])];const url=URL.createObjectURL(workbook(data)),a=el('a');a.href=url;a.download='VOWELLE-RSVP-'+String(w.wedding_code).replace(/[^A-Za-z0-9_-]/g,'_')+'.xlsx';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000)}
+const orderState={rows:[],ready:false,loading:false,saving:false,id:null,rev:0};
+const payNames={unpaid:'Belum lunas',paid:'Lunas',refunded:'Dikembalikan'};
+const workNames={pending:'Menunggu',in_progress:'Dikerjakan',completed:'Selesai',cancelled:'Dibatalkan'};
+const orderRupiah=n=>'Rp'+moneyCount(n);
+const orderCode=o=>'ORD-'+String(o.order_no).padStart(6,'0');
+const todayWib=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jakarta',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+function orderAmount(cat,photo){return !photo?15000:cat==='Cinematic'?30000:20000}
+function resetOrders(){
+ orderState.rev++;orderState.rows=[];orderState.ready=false;orderState.loading=false;orderState.saving=false;orderState.id=null;
+ if($('orderEditor').open)$('orderEditor').close();
+ $('orderEditForm').reset();$('orderSearch').value='';$('orderPayFilter').value='';$('orderWorkFilter').value='';$('ordWedding').replaceChildren();say('ordersStatus');say('orderEditorStatus');renderOrders();
+}
+async function loadOrders(){
+ if(!state.ready||orderState.loading)return;
+ const rev=++orderState.rev,auth=state.authRev;orderState.loading=true;renderOrders();say('ordersStatus','Memuat pesanan…');
+ try{const rows=await rpc('vowelle_admin_orders');
+  if(auth!==state.authRev||rev!==orderState.rev)return;
+  if(!Array.isArray(rows))throw Error('Data pesanan tidak valid.');
+  orderState.rows=rows;orderState.ready=true;say('ordersStatus');
+ }catch(e){if(auth===state.authRev&&rev===orderState.rev){orderState.rows=[];orderState.ready=false;say('ordersStatus',e.code==='42501'?'Akses pesanan ditolak.':'Pesanan gagal dimuat. Pastikan SQL 04 sudah dijalankan di Supabase.','error')}}
+ finally{if(auth===state.authRev&&rev===orderState.rev){orderState.loading=false;renderOrders()}}
+}
+function selectedOrders(){
+ const q=$('orderSearch').value.trim().toLocaleLowerCase('id-ID'),p=$('orderPayFilter').value,w=$('orderWorkFilter').value;
+ return orderState.rows.filter(o=>(!p||o.payment_status===p)&&(!w||o.work_status===w)&&match(q,orderCode(o),o.customer_name,o.couple_name,o.theme_name,o.whatsapp));
+}
+function renderOrders(){
+ const rows=orderState.rows,paid=rows.filter(o=>o.payment_status==='paid'),today=todayWib(),month=today.slice(0,7);
+ const sum=xs=>xs.reduce((s,o)=>s+num(o.amount),0);
+ const list=selectedOrders();
+ $('ordTotal').textContent=orderState.ready?moneyCount(rows.length):'—';
+ $('ordMonth').textContent=orderState.ready?orderRupiah(sum(paid.filter(o=>o.paid_on?.startsWith(month)))):'—';
+ $('ordToday').textContent=orderState.ready?orderRupiah(sum(paid.filter(o=>o.paid_on===today))):'—';
+ $('ordWorking').textContent=orderState.ready?moneyCount(rows.filter(o=>o.work_status==='in_progress').length):'—';
+ $('ordAllRevenue').textContent=orderState.ready?'Total penerimaan dari pesanan berstatus lunas: '+orderRupiah(sum(paid)):'Total penerimaan —';
+ $('ordersCount').textContent=orderState.ready?list.length+' dari '+rows.length+' pesanan':'Belum ada data dimuat';
+ $('newOrder').disabled=!orderState.ready||orderState.loading||orderState.saving;
+ $('reloadOrders').disabled=orderState.loading||orderState.saving;$('exportOrders').disabled=!orderState.ready||orderState.loading||!list.length;
+ $('orderRows').replaceChildren();
+ for(const o of list){
+  const tr=el('tr'),name=el('td','','namecell'),theme=el('td','','namecell'),pay=el('td'),work=el('td'),actions=el('td'),wrap=el('div','','action-row');
+  name.append(el('strong',orderCode(o)+' · '+o.customer_name),el('small',o.couple_name),el('small',o.whatsapp));
+  theme.append(el('strong',o.theme_name),el('small',o.category+' · '+(o.with_photo?'Dengan foto':'Tanpa foto')));
+  pay.append(badge(o.payment_status==='paid'?'active':o.payment_status==='refunded'?'expired':'draft',payNames[o.payment_status]));
+  if(o.paid_on)pay.append(el('div',fmt(o.paid_on,true),'count'));
+  work.append(badge(o.work_status==='completed'?'active':o.work_status==='cancelled'?'expired':'draft',workNames[o.work_status]));
+  const action=button('Edit',()=>openOrder(o.id));action.disabled=orderState.loading||orderState.saving;wrap.append(action);
+  const w=state.weddings.find(w=>w.id===o.wedding_id);if(w)wrap.append(button('Undangan',()=>openEditor(w.id)));
+  actions.append(wrap);tr.append(name,theme,el('td',orderRupiah(o.amount)),pay,work,actions);$('orderRows').append(tr);
+ }
+ if(!list.length)emptyRow($('orderRows'),6,orderState.ready?'Belum ada pesanan yang cocok.':'Muat data pesanan terlebih dahulu.');
+}
+function updateOrderFields(){
+ const o=orderState.rows.find(x=>x.id===orderState.id),theme=ORDER_THEMES.find(t=>t.name===$('ordTheme').value);
+ const cat=theme?.category||o?.category||'';
+ $('ordCategory').value=cat;
+ $('ordPrice').textContent=cat?orderRupiah(orderAmount(cat,$('ordPhoto').value==='yes')):'—';
+ const paid=$('ordPayment').value!=='unpaid';$('ordPaidDate').disabled=!paid;$('ordPaidDate').required=paid;
+ if(paid&&!$('ordPaidDate').value)$('ordPaidDate').value=todayWib();
+ if(!paid){$('ordPaidDate').value='';if(['in_progress','completed'].includes($('ordWork').value))$('ordWork').value='pending'}
+}
+function openOrder(id=null){
+ if(!state.ready||!orderState.ready||orderState.saving||orderState.loading)return;
+ const o=orderState.rows.find(x=>x.id===id);if(id&&!o)return;
+ orderState.id=id;$('orderEditForm').reset();$('orderEditorTitle').textContent=o?'Edit '+orderCode(o):'Pesanan baru';
+ const options=ORDER_THEMES.map(t=>{const opt=el('option',t.name+' · '+t.category);opt.value=t.name;return opt});
+ if(o&&!ORDER_THEMES.some(t=>t.name===o.theme_name)){const opt=el('option',o.theme_name+' · '+o.category);opt.value=o.theme_name;options.push(opt)}
+ $('ordTheme').replaceChildren(...options);$('ordTheme').value=o?.theme_name||ORDER_THEMES[0].name;
+ $('ordCustomer').value=o?.customer_name||'';$('ordWA').value=o?.whatsapp||'';$('ordCouple').value=o?.couple_name||'';
+ $('ordPhoto').value=o&& !o.with_photo?'no':'yes';$('ordPayment').value=o?.payment_status||'unpaid';$('ordPaidDate').value=o?.paid_on||'';$('ordPaidDate').max=todayWib();$('ordWork').value=o?.work_status||'pending';$('ordNotes').value=o?.notes||'';
+ const none=el('option','Belum dihubungkan');none.value='';$('ordWedding').replaceChildren(none,...state.weddings.map(w=>{const opt=el('option',couple(w)+' · '+w.wedding_code);opt.value=w.id;return opt}));
+ $('ordWedding').value=o?.wedding_id||'';
+ const locked=o&&o.payment_status!=='unpaid';$('ordTheme').disabled=!!locked;$('ordPhoto').disabled=!!locked;
+ updateOrderFields();say('orderEditorStatus');$('saveOrder').disabled=false;$('orderEditor').showModal();
+}
+function closeOrder(){if(!orderState.saving)$('orderEditor').close()}
+async function saveOrder(event){
+ event.preventDefault();if(!state.ready||!orderState.ready||orderState.saving)return;
+ const customer=$('ordCustomer').value.trim(),wa=$('ordWA').value.trim(),names=$('ordCouple').value.trim(),payment=$('ordPayment').value,work=$('ordWork').value;
+ if(!customer||!names||!$ ('ordCategory').value||! /[0-9]/.test(wa)||!/^[0-9+ ()-]{7,30}$/.test(wa)){say('orderEditorStatus','Isi nama, nomor WhatsApp, dan tema yang valid.','error');return}
+ if(payment!=='paid'&&['in_progress','completed'].includes(work)){say('orderEditorStatus','Tandai lunas sebelum mengerjakan atau menyelesaikan pesanan.','error');return}
+ const o=orderState.rows.find(x=>x.id===orderState.id);
+ if(payment==='paid'&&o?.payment_status!=='paid'&&!window.confirm('Konfirmasi bahwa pembayaran penuh sudah diterima?'))return;
+ if(payment==='refunded'&&o?.payment_status!=='refunded'&&!window.confirm('Konfirmasi bahwa dana telah dikembalikan?'))return;
+ const args={p_id:orderState.id,p_customer:customer,p_whatsapp:wa,p_couple:names,p_theme:$('ordTheme').value,p_category:$('ordCategory').value,p_with_photo:$('ordPhoto').value==='yes',p_payment:payment,p_paid_on:payment==='unpaid'?null:$('ordPaidDate').value||null,p_work:work,p_wedding_id:$('ordWedding').value||null,p_notes:$('ordNotes').value,p_expected_updated_at:o?.updated_at||null};
+ const auth=state.authRev;orderState.saving=true;$('saveOrder').disabled=true;say('orderEditorStatus','Menyimpan pesanan…');
+ try{const id=await rpc('vowelle_admin_save_order',args);if(auth!==state.authRev)return;if(typeof id!=='string')throw Error('Database belum mengonfirmasi simpan.');orderState.saving=false;$('orderEditor').close();await loadOrders();if(auth===state.authRev&&orderState.ready)say('ordersStatus','Pesanan berhasil disimpan.','success')}
+ catch(e){if(auth===state.authRev)say('orderEditorStatus',e.message||'Gagal menyimpan pesanan.','error')}
+ finally{if(auth===state.authRev){orderState.saving=false;$('saveOrder').disabled=false;renderOrders()}}
+}
+function exportOrderReport(){
+ if(!orderState.ready)return;
+ const rows=[['Nomor','Pemesan','WhatsApp','Pasangan','Tema','Koleksi','Paket','Harga (Rp)','Pembayaran','Tanggal bayar WIB','Pengerjaan','Catatan'],...selectedOrders().map(o=>[orderCode(o),o.customer_name,o.whatsapp,o.couple_name,o.theme_name,o.category,o.with_photo?'Dengan foto':'Tanpa foto',o.amount,payNames[o.payment_status],o.paid_on||'',workNames[o.work_status],o.notes])];
+ const url=URL.createObjectURL(workbook(rows)),a=el('a');a.href=url;a.download='VOWELLE-Pesanan-'+todayWib()+'.xlsx';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);
+}
+$('newOrder').onclick=()=>openOrder();$('reloadOrders').onclick=loadOrders;$('exportOrders').onclick=exportOrderReport;
+$('orderSearch').oninput=$('orderPayFilter').onchange=$('orderWorkFilter').onchange=renderOrders;
+$('ordTheme').onchange=$('ordPhoto').onchange=$('ordPayment').onchange=updateOrderFields;
+$('closeOrder').onclick=$('cancelOrder').onclick=closeOrder;$('orderEditForm').onsubmit=saveOrder;
+$('orderEditor').addEventListener('cancel',e=>{if(orderState.saving)e.preventDefault()});
+
 $('year').textContent=new Date().getFullYear();
 $('themeChoices').replaceChildren(...THEMES.map(t=>{const o=el('option');o.value=t;return o}));
 $('showPassword').onclick=()=>{const show=$('password').type==='password';$('password').type=show?'text':'password';$('showPassword').textContent=show?'Sembunyikan':'Lihat';$('showPassword').setAttribute('aria-pressed',String(show))};
 $('loginForm').onsubmit=async e=>{e.preventDefault();if(!db||$('loginBtn').disabled)return;$('loginBtn').disabled=true;$('loginBtn').textContent='Sedang masuk…';say('loginStatus');try{const {data,error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error||!data.session)throw Error();$('password').value='';await enter(data.session)}catch{say('loginStatus','Tidak dapat masuk. Periksa email, kata sandi, dan koneksi.','error')}finally{$('loginBtn').disabled=false;$('loginBtn').textContent='Masuk ke dashboard'}};
 $('logout').onclick=async()=>{try{const{error}=await db.auth.signOut({scope:'local'});if(error)throw error;loginView('Anda sudah keluar.','success')}catch{say('appStatus','Gagal keluar. Coba lagi.','error')}};
-$('refresh').onclick=refreshSnapshot;$('addWedding').onclick=()=>openEditor();$('closeEditor').onclick=$('cancelEditor').onclick=closeEditor;$('editor').addEventListener('cancel',e=>{if(state.saving)e.preventDefault()});$('weddingForm').onsubmit=saveWedding;
+$('refresh').onclick=async()=>{await refreshSnapshot();if(state.page==='orders')await loadOrders()};$('addWedding').onclick=()=>openEditor();$('closeEditor').onclick=$('cancelEditor').onclick=closeEditor;$('editor').addEventListener('cancel',e=>{if(state.saving)e.preventDefault()});$('weddingForm').onsubmit=saveWedding;
 document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>showPage(b.dataset.page));document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>showPage(b.dataset.go));
 $('weddingSearch').oninput=$('statusFilter').onchange=renderWeddings;$('customerSearch').oninput=renderCustomers;$('rsvpWedding').onchange=e=>selectRsvp(e.target.value);$('rsvpSearch').oninput=$('attendanceFilter').onchange=()=>{state.rsvpPage=0;renderRsvp()};$('prev').onclick=()=>{state.rsvpPage--;renderRsvp()};$('next').onclick=()=>{state.rsvpPage++;renderRsvp()};$('refreshRsvp').onclick=loadRsvp;$('exportRsvp').onclick=exportRsvp;
 (async()=>{if(!db){say('loginStatus','Pustaka Supabase gagal dimuat. Periksa internet lalu muat ulang.','error');return}try{db.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT')loginView();else if(event==='SIGNED_IN'||event==='INITIAL_SESSION')setTimeout(()=>enter(session),0)});const{data,error}=await db.auth.getSession();if(error)throw error;if(data.session)await enter(data.session);else loginView()}catch{loginView('Tidak dapat memeriksa sesi. Silakan masuk kembali.','error')}})();
