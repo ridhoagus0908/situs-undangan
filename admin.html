@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>VOWELLE | Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#252722;--muted:#73766e;--gold:#b89a5e;--gold-dark:#8b713d;--paper:#f7f5ef;--white:#fff;--line:#e7e3d9;--dark:#202923;--green:#377353;--red:#a74b45;--radius:16px;--serif:"Playfair Display",Georgia,serif;--sans:"DM Sans",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.55 var(--sans)}button,input,select,textarea{font:inherit}button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}button{cursor:pointer}button:disabled{opacity:.55;cursor:wait}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #c0a56c;outline-offset:3px}button{min-height:42px}a{color:inherit}h1,h2,h3,p{margin:0}h1,h2{font-family:var(--serif);font-weight:500;line-height:1.2}h1{font-size:clamp(27px,4vw,38px)}h2{font-size:25px}h3{font-size:15px}small,.muted{color:var(--muted)}[hidden]{display:none!important}.brand{font-family:var(--serif);font-size:28px;letter-spacing:.24em;color:inherit;white-space:nowrap}.eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--gold-dark)}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);padding:10px 15px;border-radius:8px;background:white;color:var(--ink);font-weight:600;text-decoration:none;white-space:nowrap}.btn:hover{border-color:var(--gold);background:#fcfaf4}.primary{background:var(--dark);border-color:var(--dark);color:white}.primary:hover{background:#344137;color:white}.soft{background:#f2eee3;border-color:#f2eee3}.danger{color:var(--red)}label{display:block;font-weight:600;margin-bottom:6px;font-size:13px}input,select,textarea{width:100%;min-width:0;padding:12px;border:1px solid #dedbd2;border-radius:8px;background:white;color:var(--ink)}textarea{resize:vertical;min-height:115px}.field{margin-bottom:17px}.message{padding:12px 15px;background:#f2eee3;border-radius:9px;color:#69552d;overflow-wrap:anywhere}.message.error{background:#fbece8;color:#9a3d32}.message.success{background:#e7f2e8;color:#326347}.message:empty{display:none}.login{min-height:100vh;display:grid;grid-template-columns:1fr 1fr}.login-visual{display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(ellipse at 15% 10%,#405044,#202923 60%);padding:56px;color:#f3efe5;position:relative;isolation:isolate;overflow:hidden}.login-visual:before,.login-visual:after{content:"";position:absolute;z-index:-1;inset:24px;border:1px solid #d6bd7e50;border-radius:50% 50% 0 0;pointer-events:none}.login-visual:after{inset:39px;border-color:#d6bd7e28}.login-visual h1{font-size:clamp(38px,5vw,65px);max-width:440px;line-height:1.1}.login-visual p{max-width:340px;color:#d3d8ce;margin-top:24px}.login-visual .eyebrow{color:#ddc48b}.login-panel{display:grid;place-items:center;padding:35px}.login-form{width:min(100%,405px)}.login-form h1{margin:10px 0}.login-form>.muted{margin-bottom:32px}.login-form .btn{width:100%;margin-top:4px}.login-form .message{margin-top:16px}.password-wrap{position:relative}.password-wrap input{padding-right:85px}.password-wrap button{position:absolute;right:4px;top:4px;min-height:37px;border:0;background:transparent;color:var(--gold-dark);padding:0 10px}
+.shell{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}.side{position:sticky;top:0;height:100vh;padding:29px 18px;background:var(--dark);color:#fff;display:flex;flex-direction:column}.side .brand{font-size:25px;letter-spacing:.19em;margin:0 10px;color:#e6d2a2}.side .subbrand{margin:4px 10px 45px;color:#a1aea2;font-size:11px;letter-spacing:.09em}.side nav{display:grid;gap:7px}.nav{width:100%;text-align:left;background:none;color:#b8c4b9;border:0;border-radius:8px;padding:12px;display:flex;gap:11px;align-items:center}.nav:hover,.nav[aria-current=page]{background:#39483c;color:#fff}.nav[aria-current=page]{box-shadow:inset 3px 0 #d9be85}.nav-icon{font-size:18px;width:23px;text-align:center;color:#d9be85}.side-footer{margin-top:auto;padding-top:22px;border-top:1px solid #ffffff20}.side-footer p{font-size:12px;color:#b8c4b9;overflow-wrap:anywhere; margin:6px 10px 14px}.side-footer button{width:100%;background:transparent;border-color:#5b675e;color:#fff}.main{min-width:0;padding:28px clamp(18px,3vw,44px) 48px;max-width:1460px;width:100%;margin:auto;align-self:start}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:27px}.top .muted{font-size:12px}.top select{max-width:330px;background:white}.top .field{margin:0;max-width:50%;width:280px}.hero{background:linear-gradient(105deg,#f1e8d4,#fffaf0);border:1px solid #e5d8bb;padding:28px;border-radius:var(--radius);display:flex;align-items:center;justify-content:space-between;gap:18px;position:relative;overflow:hidden;margin-bottom:22px}.hero h2{font-size:clamp(25px,3vw,37px);overflow-wrap:anywhere;margin:9px 0}.hero p{color:#73664e}.pill{display:inline-flex;align-items:center;padding:4px 9px;font-size:12px;border-radius:99px;background:#eee9db;color:#77603a;white-space:nowrap}.pill.green{background:#e4f1e6;color:#306044}.pill.red{background:#faece8;color:#9c4c41}.pill:before{content:"";width:7px;height:7px;background:currentColor;border-radius:50%;margin-right:6px}.hero-actions{display:grid;gap:8px;justify-items:end}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px}.metric,.panel{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:20px;min-width:0}.metric .muted{font-size:13px}.metric strong{display:block;font-size:31px;line-height:1.15;letter-spacing:-.045em;margin:10px 0 4px}.metric .hint{font-size:11px;color:var(--muted)}.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 18px}.section-head p{font-size:13px;margin-top:4px}.twocol{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px;margin-top:18px}.meter{height:10px;border-radius:20px;background:#eeeae0;display:flex;overflow:hidden;margin:9px 0 15px}.meter span{transition:width .25s}.meter .yes{background:#668970}.meter .no{background:#ba857e}.row-label{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px}.dot{display:inline-block;width:9px;height:9px;border-radius:100%;margin-right:7px}.dot.yes{background:#668970}.dot.no{background:#ba857e}.recent-log{display:grid;gap:12px}.minirow{display:flex;gap:12px;align-items:center;border-bottom:1px solid #f0eee8;padding-bottom:12px;min-width:0}.minirow:last-child{border-bottom:0;padding-bottom:0}.avatar{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#eee9dc;color:#7f6a43;flex:none;font-weight:600}.minirow .detail{flex:1;min-width:0;overflow-wrap:anywhere}.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 16px}.tools input{flex:1;min-width:160px}.tools select{width:auto;max-width:100%}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:10px}table{border-collapse:collapse;width:100%;text-align:left;min-width:680px}th{background:#f8f7f2;color:#72736a;font-size:12px;font-weight:600}td,th{padding:13px 15px;border-bottom:1px solid #efeee9;vertical-align:top}tr:last-child td{border-bottom:0}td{font-size:13px;max-width:440px;white-space:pre-wrap;overflow-wrap:anywhere}td:first-child{font-weight:600}td:last-child{white-space:nowrap}.pager{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:15px}.pager button{padding:8px 12px}.empty{text-align:center;padding:30px 12px;color:var(--muted);font-size:14px}.wish-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.wish{border:1px solid var(--line);border-radius:12px;padding:16px}.wish .minirow{border:0;padding:0;margin-bottom:12px}.wish p{white-space:pre-wrap;overflow-wrap:anywhere}.links-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}.result{border:1px solid var(--line);border-radius:12px;padding:13px;margin:10px 0}.result .url{font-size:12px;overflow-wrap:anywhere;color:var(--muted);margin:7px 0 12px}.actions{display:flex;gap:6px;flex-wrap:wrap}.actions .btn{font-size:12px;padding:8px 10px}.count{color:var(--muted);font-size:12px}.loading{margin:12px 0}.footer{padding-top:22px;font-size:12px;color:var(--muted);text-align:center}
+@media(max-width:1050px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.twocol,.links-grid{grid-template-columns:1fr}.shell{grid-template-columns:220px minmax(0,1fr)}}@media(max-width:720px){.login{grid-template-columns:1fr}.login-visual{padding:30px;min-height:240px;justify-content:space-between;gap:20px}.login-visual:before,.login-visual:after{inset:12px;border-radius:14px}.login-visual:after{inset:20px}.login-visual h1{font-size:34px}.login-visual p{margin-top:10px;font-size:13px}.login-visual>small{display:none}.login-panel{padding:30px 22px}.shell{display:block}.side{height:auto;position:static;padding:18px 16px 12px}.side .brand{font-size:23px;margin:0}.side .subbrand{margin:3px 0 15px}.side nav{display:flex;overflow-x:auto;gap:5px;padding-bottom:2px}.nav{width:auto;min-width:max-content;font-size:12px;padding:8px 10px}.nav-icon{font-size:15px;width:auto}.side-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:10px;margin-top:8px}.side-footer p{margin:0}.side-footer button{width:auto;min-height:35px;padding:6px 10px}.main{padding:18px 13px 30px}.top{align-items:flex-start;flex-wrap:wrap;margin-bottom:17px;padding-bottom:15px}.top .field{width:100%;max-width:100%}.hero{padding:19px;flex-direction:column;align-items:flex-start}.hero-actions{justify-items:start;display:flex;flex-wrap:wrap}.grid{gap:9px;margin-bottom:15px}.metric{padding:14px}.metric strong{font-size:27px}.panel{padding:16px}.wish-grid{grid-template-columns:1fr}.pager{flex-wrap:wrap}.section-head h2{font-size:23px}}
+
+:root{--dark:#202923;--gold:#b99b60}
+.side .subbrand{margin-bottom:30px}.nav-icon{font-size:20px}.top .top-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.hero{padding:25px 28px;background:linear-gradient(115deg,#eee3c9,#fcf8ee)}
+.hero p{max-width:630px}.metric strong{font-size:34px;font-variant-numeric:tabular-nums}.panel+.panel{margin-top:16px}.metric .hint{line-height:1.3}.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}.toolbar input{flex:1;min-width:170px}.toolbar select{width:auto;max-width:100%}th,td{vertical-align:middle}td:last-child{white-space:normal}.namecell{max-width:260px}.namecell small{display:block;font-weight:400}.statusline{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.action-row{display:flex;gap:6px;flex-wrap:wrap}.action-row .btn{padding:7px 10px;min-height:34px;font-size:12px}.pill.gray{background:#eeeef0;color:#6b6a70}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.wide{grid-column:1/-1}.form-grid .field{margin:0}dialog{max-height:90vh;margin:auto;width:min(690px,calc(100% - 26px));padding:0;border:1px solid var(--line);border-radius:18px;color:var(--ink);background:white;box-shadow:0 25px 70px #0003;overflow:auto}dialog::backdrop{background:#14221bb5;backdrop-filter:blur(2px)}.dialog-head{display:flex;justify-content:space-between;gap:12px;padding:21px 25px;border-bottom:1px solid var(--line);position:sticky;top:0;background:white;z-index:2}.dialog-head .btn{height:38px;min-height:38px;padding:7px 12px}.dialog-body{padding:22px 25px}.dialog-foot{display:flex;justify-content:flex-end;gap:9px;padding:16px 25px;border-top:1px solid var(--line);background:#faf9f5}.form-tip{font-size:12px;margin-top:5px;display:block;color:var(--muted)}input:read-only{background:#f2f1ec;color:#757970}.empty-account{margin-top:18px}.pill.nodot:before{display:none}.table-sub{font-size:12px;color:var(--muted)}.inline-meta{display:block;margin-top:4px}.rsvp-scroll{max-height:650px;overflow:auto}.rsvp-scroll th{position:sticky;top:0}.notice-strip{padding:12px 15px;border:1px solid #e9e2d0;border-radius:9px;background:#fcfaf3;color:#655b43;font-size:13px;margin-bottom:16px}.card-number{font-size:20px;font-weight:600}
+@media(max-width:720px){.form-grid{grid-template-columns:1fr}.dialog-body,.dialog-head,.dialog-foot{padding:16px}.top .top-actions{width:100%}.top .top-actions .btn{flex:1}.hero{padding:19px}.metric strong{font-size:27px}.toolbar select{width:100%}.side .subbrand{margin-bottom:15px}}
+</style></head>
+<body>
+<section class="login" id="login">
+ <div class="login-visual"><div class="brand">VOWELLE</div><div><div class="eyebrow">Administration</div><h1>Ruang kerja<br>VOWELLE.</h1><p>Kelola pelanggan, undangan, dan respons tamu dari satu tempat.</p></div><small style="color:#c4c8be">VOWELLE · Undangan digital</small></div>
+ <div class="login-panel"><form class="login-form" id="loginForm">
+ <div class="eyebrow">Admin area</div><h1>Masuk sebagai admin.</h1><p class="muted">Gunakan akun admin yang telah terdaftar di Supabase.</p>
+ <div class="field"><label for="email">Email admin</label><input type="email" id="email" autocomplete="username" required placeholder="Email admin"></div>
+ <div class="field"><label for="password">Kata sandi</label><div class="password-wrap"><input id="password" type="password" autocomplete="current-password" required placeholder="Masukkan kata sandi"><button id="showPassword" type="button" aria-pressed="false">Lihat</button></div></div>
+ <button class="btn primary" type="submit" id="loginBtn" disabled>Memuat…</button><p id="loginStatus" class="message" role="status"></p>
+ <p class="muted" style="margin-top:22px;font-size:12px">Pelanggan masuk melalui <a href="dashboard.html">dashboard pelanggan</a>.</p></form></div>
+</section>
+<div class="shell" id="app" hidden>
+ <aside class="side"><div class="brand">VOWELLE</div><div class="subbrand">ADMIN DASHBOARD</div>
+ <nav aria-label="Menu admin">
+ <button class="nav" data-page="overview" aria-current="page"><span class="nav-icon">▦</span> Ringkasan</button>
+ <button class="nav" data-page="weddings"><span class="nav-icon">▤</span> Undangan</button>
+ <button class="nav" data-page="customers"><span class="nav-icon">◎</span> Pelanggan</button>
+ <button class="nav" data-page="rsvp"><span class="nav-icon">♡</span> RSVP &amp; doa</button>
+ </nav><div class="side-footer"><p id="account"></p><button class="btn" id="logout">Keluar</button></div></aside>
+ <main class="main">
+ <header class="top"><div><div class="eyebrow">Admin area</div><h1 id="pageTitle">Ringkasan</h1><p class="muted" id="updated">Memuat data…</p></div><div class="top-actions"><button class="btn" id="refresh">↻ Muat ulang</button><button class="btn primary" id="addWedding">+ Undangan baru</button></div></header>
+ <p id="appStatus" class="message loading" role="status"></p>
+ <div id="workspace" hidden>
+ <section class="page" id="overview">
+ <div class="hero"><div><div class="eyebrow">VOWELLE Studio</div><h2>Ringkasan bisnis.</h2><p>Pantau pesanan undangan, akun pelanggan, dan konfirmasi kehadiran secara langsung.</p></div><button class="btn primary" data-go="weddings">Kelola undangan ↗</button></div>
+ <div class="grid">
+ <article class="metric"><div class="muted">Total undangan</div><strong id="metricTotal">—</strong><div class="hint">Semua status</div></article>
+ <article class="metric"><div class="muted">Undangan aktif</div><strong id="metricActive" style="color:var(--green)">—</strong><div class="hint">RSVP dapat diterima</div></article>
+ <article class="metric"><div class="muted">Akun terhubung</div><strong id="metricCustomers">—</strong><div class="hint">Pelanggan dengan undangan</div></article>
+ <article class="metric"><div class="muted">Total RSVP</div><strong id="metricRsvp">—</strong><div class="hint">Seluruh respons masuk</div></article>
+ </div><div class="twocol"><div class="panel"><div class="section-head"><h2>Progres undangan</h2><button class="btn" data-go="weddings">Lihat semua</button></div>
+ <div class="row-label"><span><i class="dot yes"></i>Aktif</span><strong id="activeCount">—</strong></div><div class="meter"><span class="yes" id="activeBar"></span></div>
+ <div class="row-label"><span>Draf</span><strong id="draftCount">—</strong></div><div class="meter"><span id="draftBar" style="background:#c7ac71"></span></div>
+ <div class="row-label"><span>Kedaluwarsa</span><strong id="expiredCount">—</strong></div><div class="meter"><span class="no" id="expiredBar"></span></div></div>
+ <div class="panel"><div class="section-head"><h2>Undangan terbaru</h2></div><div id="latest" class="recent-log"></div></div></div>
+ </section>
+ <section class="page" id="weddings" hidden>
+ <div class="panel"><div class="section-head"><div><h2>Daftar undangan</h2><p class="muted">Buat pernikahan baru, hubungkan akun, dan atur status RSVP.</p></div></div>
+ <div class="notice-strip">Status Aktif mengizinkan RSVP pada undangan yang sudah terintegrasi. Draf dan Kedaluwarsa menghentikan RSVP, tetapi tidak menyembunyikan halaman HTML yang telah dipublikasikan.</div>
+ <div class="toolbar"><input id="weddingSearch" type="search" placeholder="Cari pasangan, kode, tema, email…" aria-label="Cari undangan"><select id="statusFilter" aria-label="Filter status"><option value="">Semua status</option><option value="draft">Draf</option><option value="active">Aktif</option><option value="expired">Kedaluwarsa</option></select></div><p id="weddingCount" class="count" style="margin-bottom:9px"></p>
+ <div class="tablewrap"><table><thead><tr><th>Pasangan</th><th>Pelanggan</th><th>Tanggal</th><th>Status</th><th>RSVP</th><th>Tindakan</th></tr></thead><tbody id="weddingRows"></tbody></table></div></div></section>
+ <section class="page" id="customers" hidden>
+ <div class="panel"><div class="section-head"><div><h2>Akun pelanggan</h2><p class="muted">Daftar akun dan undangan yang terhubung.</p></div><a class="btn primary" id="authUsers" href="https://supabase.com/dashboard/project/dawsjkhldqagxlzgbefx/auth/users" target="_blank" rel="noopener noreferrer">+ Buat akun Auth ↗</a></div>
+ <div class="notice-strip">Buat email dan kata sandi pelanggan melalui Authentication di Supabase. Setelah akun dibuat, klik Muat ulang dan pilih akun tersebut ketika membuat atau mengedit undangan.</div>
+ <div class="toolbar"><input id="customerSearch" type="search" placeholder="Cari email atau nama pelanggan…" aria-label="Cari pelanggan"></div><p class="count" id="customerCount" style="margin-bottom:9px"></p>
+ <div class="tablewrap"><table><thead><tr><th>Email</th><th>Nama profil</th><th>Konfirmasi email</th><th>Undangan</th><th>Tindakan</th></tr></thead><tbody id="customerRows"></tbody></table></div></div></section>
+ <section class="page" id="rsvp" hidden>
+ <div class="panel"><div class="section-head"><div><h2>RSVP &amp; doa pelanggan</h2><p class="muted">Pilih undangan untuk melihat respons dan mengunduh laporan.</p></div><button class="btn primary" id="exportRsvp" disabled>Unduh Excel</button></div>
+ <div class="field"><label for="rsvpWedding">Undangan</label><select id="rsvpWedding"></select></div><p class="message" id="rsvpStatus" role="status"></p>
+ <div class="toolbar"><input id="rsvpSearch" type="search" placeholder="Cari nama atau ucapan…" aria-label="Cari RSVP"><select id="attendanceFilter" aria-label="Filter kehadiran"><option value="">Semua kehadiran</option><option>Hadir</option><option>Tidak Hadir</option></select><button class="btn" id="refreshRsvp">↻ Muat ulang RSVP</button></div><p class="count" id="rsvpCount" style="margin-bottom:9px"></p>
+ <div class="tablewrap rsvp-scroll"><table><thead><tr><th>Nama tamu</th><th>Kehadiran</th><th>Ucapan &amp; doa</th><th>Waktu (WIB)</th></tr></thead><tbody id="rsvpRows"></tbody></table></div><div class="pager"><span id="pageCount" class="muted"></span><div class="actions"><button class="btn" id="prev">Sebelumnya</button><button class="btn" id="next">Berikutnya</button></div></div></div></section>
+ </div><footer class="footer">VOWELLE © <span id="year"></span> · Admin dashboard</footer>
+ </main>
+</div>
+<dialog id="editor"><form id="weddingForm"><div class="dialog-head"><div><div class="eyebrow">Undangan</div><h2 id="editorTitle">Undangan baru</h2></div><button class="btn" id="closeEditor" type="button" aria-label="Tutup">✕</button></div><div class="dialog-body">
+ <div class="form-grid">
+ <div class="field"><label for="code">Kode undangan</label><input id="code" required maxlength="40" placeholder="VOW-0002" pattern="[A-Za-z0-9][A-Za-z0-9_-]{2,39}"><small class="form-tip">Kode ini digunakan di HTML RSVP dan tidak bisa diganti setelah disimpan.</small></div>
+ <div class="field"><label for="status">Status</label><select id="status"><option value="draft">Draf</option><option value="active">Aktif</option><option value="expired">Kedaluwarsa</option></select></div>
+ <div class="field"><label for="bride">Pengantin wanita</label><input id="bride" required maxlength="100"></div><div class="field"><label for="groom">Pengantin pria</label><input id="groom" required maxlength="100"></div>
+ <div class="field"><label for="date">Tanggal pernikahan</label><input id="date" type="date"></div><div class="field"><label for="theme">Tema</label><input id="theme" list="themeChoices" maxlength="100" placeholder="Pilih atau tulis tema"><datalist id="themeChoices"></datalist></div>
+ <div class="field wide"><label for="owner">Akun pelanggan</label><select id="owner"></select><small class="form-tip">Akun baru dibuat melalui Supabase Authentication. Pilih akun yang benar sebelum memberi akses.</small></div>
+ <div class="field wide"><label for="url">URL undangan</label><input id="url" type="url" maxlength="2048" placeholder="https://nama-pasangan.vercel.app/"><small class="form-tip">Isi setelah undangan pelanggan dipublikasikan. URL ini digunakan untuk generator link tamu.</small></div>
+ </div><div class="notice-strip" style="margin-top:18px;margin-bottom:0">Menyimpan data di sini tidak otomatis membuat file HTML atau mempublikasikan undangan. Gunakan kode undangan yang sama di template RSVP.</div><p id="editorStatus" class="message" role="status" style="margin-top:14px"></p></div>
+ <div class="dialog-foot"><button class="btn" id="cancelEditor" type="button">Batal</button><button class="btn primary" id="saveWedding" type="submit">Simpan undangan</button></div></form></dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+'use strict';
+const SUPABASE_URL='https://dawsjkhldqagxlzgbefx.supabase.co';
+const SUPABASE_KEY='sb_publishable_bM962LEm_shs0GebmkC3YQ_SYZBUNPU';
+const THEMES=["Joglo Pawiwahan", "Royal Palace", "Cinematic Love", "Botanical Élysée", "Sakura Moonlight", "Royal Champagne", "Midnight Elegance", "Eternal Romance", "Emerald Majesty", "Sapphire Royale", "Pearl Blossom", "Ruby Opulence", "Champagne Éternelle", "Crimson Amour", "Midnight Serenade", "Rosé Lumière", "Batak Toba — Ulos Ragi", "Emerald Marble", "Japanese Zen", "Moroccan Mosaic", "Velvet Obsidian"];
+const $=id=>document.getElementById(id);
+const el=(tag,text='',cls='')=>{const n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;return n};
+const db=window.supabase?.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{storageKey:'vowelle-admin-auth',persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+const labels={overview:'Ringkasan',weddings:'Undangan',customers:'Pelanggan',rsvp:'RSVP & doa'};
+const statusNames={draft:'Draf',active:'Aktif',expired:'Kedaluwarsa'};
+const state={user:null,ready:false,weddings:[],customers:[],rows:[],page:'overview',authRev:0,loadRev:0,rsvpRev:0,rsvpId:null,rsvpReady:false,rsvpPage:0,editorId:null,saving:false,loading:false,loadingRsvp:false};
+const dateFormat=new Intl.DateTimeFormat('id-ID',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Jakarta'});
+const dateOnly=new Intl.DateTimeFormat('id-ID',{dateStyle:'long',timeZone:'Asia/Jakarta'});
+const num=v=>Number(v)||0;
+const moneyCount=v=>new Intl.NumberFormat('id-ID').format(num(v));
+function fmt(v,only=false){if(!v)return '—';const d=new Date(only&&/^\d{4}-\d\d-\d\d$/.test(v)?v+'T12:00:00+07:00':v);return Number.isNaN(+d)?'—':(only?dateOnly:dateFormat).format(d)}
+function say(id,message='',kind=''){$(id).className='message'+(kind?' '+kind:'');$(id).textContent=message}
+function safeUrl(value){try{const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password?u:null}catch{return null}}
+function badge(value,text){return el('span',text||value||'—','pill '+(['active','Hadir',true].includes(value)?'green':['expired','Tidak Hadir',false].includes(value)?'red':''))}
+function initial(n){return (String(n||'T').trim()[0]||'T').toUpperCase()}
+function couple(w){return [w?.bride_name,w?.groom_name].filter(Boolean).join(' & ')||'Undangan'}
+function match(q,...values){return values.some(v=>String(v??'').toLocaleLowerCase('id-ID').includes(q))}
+function showPage(page){if(!labels[page])return;state.page=page;Object.keys(labels).forEach(p=>$(p).hidden=p!==page);document.querySelectorAll('[data-page]').forEach(b=>b.dataset.page===page?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));$('pageTitle').textContent=labels[page];if(page==='rsvp'&&state.rsvpId&&!state.rsvpReady&&!state.loadingRsvp)loadRsvp()}
+function button(text,fn,cls='btn'){const b=el('button',text,cls);b.type='button';b.onclick=fn;return b}
+function emptyRow(body,num,message){const tr=el('tr'),td=el('td',message,'empty');td.colSpan=num;tr.append(td);body.append(tr)}
+function clearData(){state.authRev++;state.loadRev++;state.rsvpRev++;state.user=null;state.ready=false;state.weddings=[];state.customers=[];state.rows=[];state.rsvpReady=false;state.rsvpId=null;state.rsvpPage=0;state.saving=false;state.loading=false;state.loadingRsvp=false;state.editorId=null;if($('editor').open)$('editor').close();$('weddingForm').reset();$('owner').replaceChildren();$('workspace').hidden=true;$('account').textContent='';$('password').value='';$('weddingSearch').value='';$('statusFilter').value='';$('customerSearch').value='';$('rsvpSearch').value='';$('attendanceFilter').value='';say('appStatus');say('rsvpStatus');say('editorStatus');renderAll();showPage('overview')}
+function loginView(msg='',kind=''){clearData();$('app').hidden=true;$('login').hidden=false;$('loginBtn').disabled=!db;$('loginBtn').textContent='Masuk ke dashboard';say('loginStatus',msg,kind)}
+async function enter(session){
+ if(!session?.user){loginView();return}
+ if(state.user?.id===session.user.id)return;
+ clearData();state.user=session.user;const rev=state.authRev;
+ $('login').hidden=true;$('app').hidden=false;$('account').textContent=session.user.email||'Admin VOWELLE';$('updated').textContent='Memeriksa akses admin…';
+ try{await loadSnapshot();if(rev!==state.authRev)return;showPage('overview')}
+ catch(e){if(rev!==state.authRev)return;const msg=e.code==='42501'?'Akun ini tidak memiliki akses admin. Gunakan akun admin VOWELLE.':'Admin belum dapat terhubung. Pastikan SQL admin sudah dipasang dan koneksi normal.';try{await db.auth.signOut({scope:'local'})}catch{}loginView(msg,'error')}
+}
+async function rpc(name,args){const {data,error}=await db.rpc(name,args);if(error)throw error;return data}
+async function loadSnapshot(){
+ if(!state.user||state.loading)return;
+ state.loading=true;const rev=++state.loadRev,auth=state.authRev;
+ $('refresh').disabled=true;$('addWedding').disabled=true;say('appStatus','Memuat data VOWELLE…');
+ try{
+  const data=await rpc('vowelle_admin_snapshot');
+  if(rev!==state.loadRev||auth!==state.authRev)return;
+  if(!Array.isArray(data?.weddings)||!Array.isArray(data?.customers))throw Error('Respons database tidak valid.');
+  state.weddings=data.weddings;state.customers=data.customers;state.ready=true;$('workspace').hidden=false;
+  $('updated').textContent='Terakhir diperbarui '+fmt(new Date().toISOString())+' WIB';say('appStatus');renderAll();
+  if(state.page==='rsvp'&&state.rsvpId){state.rsvpReady=false;await loadRsvp()}
+ }catch(e){if(rev!==state.loadRev||auth!==state.authRev)return;throw e}
+ finally{if(rev===state.loadRev&&auth===state.authRev){state.loading=false;$('refresh').disabled=false;$('addWedding').disabled=!state.ready}}
+}
+async function refreshSnapshot(){try{await loadSnapshot()}catch(e){if(e.code==='42501'){try{await db.auth.signOut({scope:'local'})}catch{}loginView('Akses admin sudah tidak tersedia.','error')}else say('appStatus','Gagal memuat database. Coba lagi.','error')}}
+function renderOverview(){
+ const w=state.weddings,active=w.filter(r=>r.status==='active').length,draft=w.filter(r=>r.status==='draft').length,expired=w.filter(r=>r.status==='expired').length,total=w.reduce((sum,r)=>sum+num(r.total),0),owners=new Set(w.map(r=>r.owner_id).filter(Boolean)).size;
+ for(const [id,n] of Object.entries({metricTotal:w.length,metricActive:active,metricCustomers:owners,metricRsvp:total,activeCount:active,draftCount:draft,expiredCount:expired}))$(id).textContent=state.ready?moneyCount(n):'—';
+ for(const [id,n] of Object.entries({activeBar:active,draftBar:draft,expiredBar:expired}))$(id).style.width=(w.length?n/w.length*100:0)+'%';
+ $('latest').replaceChildren();
+ for(const item of w.slice(0,5)){const div=el('div','','minirow'),info=el('div','','detail');info.append(el('strong',couple(item)),el('div',item.wedding_code+' · '+(item.theme||'Belum dipilih'),'count'));div.append(el('div',initial(item.bride_name),'avatar'),info,badge(item.status,statusNames[item.status]||item.status));$('latest').append(div)}
+ if(!w.length)$('latest').append(el('p','Belum ada undangan.','empty'));
+}
+function renderWeddings(){
+ const q=$('weddingSearch').value.trim().toLocaleLowerCase('id-ID'),f=$('statusFilter').value;
+ const list=state.weddings.filter(w=>(!f||w.status===f)&&match(q,couple(w),w.wedding_code,w.theme,w.owner_email));
+ $('weddingCount').textContent=list.length+' dari '+state.weddings.length+' undangan';$('weddingRows').replaceChildren();
+ for(const w of list){const tr=el('tr'),name=el('td','','namecell'),status=el('td'),actions=el('td'),act=el('div','','action-row');
+ name.append(el('strong',couple(w)),el('small',w.wedding_code+' · '+(w.theme||'Belum ada tema')));
+ status.append(badge(w.status,statusNames[w.status]||w.status));act.append(button('Edit',()=>openEditor(w.id)),button('RSVP',()=>selectRsvp(w.id)));
+ const url=safeUrl(w.website_url);if(url){const a=el('a','Buka ↗','btn');a.href=url.href;a.target='_blank';a.rel='noopener noreferrer';act.append(a)}
+ actions.append(act);tr.append(name,el('td',w.owner_email||'Belum terhubung'),el('td',fmt(w.wedding_date,true)),status,el('td',String(num(w.total))),actions);$('weddingRows').append(tr)}
+ if(!list.length)emptyRow($('weddingRows'),6,'Tidak ada undangan yang cocok.');
+}
+function renderCustomers(){
+ const q=$('customerSearch').value.trim().toLocaleLowerCase('id-ID'),list=state.customers.filter(c=>match(q,c.email,c.full_name));
+ $('customerCount').textContent=list.length+' akun pelanggan';$('customerRows').replaceChildren();
+ for(const c of list){const tr=el('tr'),conf=el('td'),act=el('td'),wrap=el('div','','action-row');conf.append(badge(c.confirmed,c.confirmed?'Terkonfirmasi':'Belum dikonfirmasi'));wrap.append(button('Buat undangan',()=>openEditor(null,c.id)));if(num(c.wedding_count)>0)wrap.append(button('Lihat undangan',()=>{$('weddingSearch').value=c.email;$('statusFilter').value='';renderWeddings();showPage('weddings')}));act.append(wrap);tr.append(el('td',c.email),el('td',c.full_name||'Belum ada profil'),conf,el('td',String(num(c.wedding_count))),act);$('customerRows').append(tr)}
+ if(!list.length)emptyRow($('customerRows'),5,'Belum ada akun yang cocok.');
+}
+function renderRsvpOptions(){
+ const before=state.rsvpId;
+ $('rsvpWedding').replaceChildren(...state.weddings.map(w=>{const o=el('option',couple(w)+' · '+w.wedding_code);o.value=w.id;return o}));
+ state.rsvpId=state.weddings.some(w=>w.id===before)?before:(state.weddings[0]?.id||null);
+ if(state.rsvpId!==before){state.rsvpRev++;state.rows=[];state.rsvpReady=false;state.loadingRsvp=false;state.rsvpPage=0;}
+ $('rsvpWedding').value=state.rsvpId||'';$('rsvpWedding').disabled=!state.rsvpId;renderRsvp();
+}
+function renderAll(){renderOverview();renderWeddings();renderCustomers();renderRsvpOptions()}
+function selectRsvp(id){if(!state.weddings.some(w=>w.id===id))return;state.rsvpRev++;state.rsvpId=id;state.rows=[];state.rsvpReady=false;state.loadingRsvp=false;state.rsvpPage=0;$('rsvpWedding').value=id;$('rsvpSearch').value='';$('attendanceFilter').value='';renderRsvp();showPage('rsvp')}
+async function loadRsvp(){
+ if(!state.ready||!state.rsvpId||state.loadingRsvp)return;
+ const id=state.rsvpId,rev=++state.rsvpRev,auth=state.authRev;state.loadingRsvp=true;say('rsvpStatus','Memuat RSVP…');renderRsvp();
+ try{const rows=[];let start=0,total=null;const size=500;
+  for(;;){const {data,error,count}=await db.from('rsvp').select('id,guest_name,attendance,message,created_at',start===0?{count:'exact'}:{}).eq('wedding_id',id).order('created_at',{ascending:false}).order('id',{ascending:true}).range(start,start+size-1);
+   if(auth!==state.authRev||rev!==state.rsvpRev)return;if(error)throw error;if(start===0&&Number.isInteger(count))total=count;if(!data?.length)break;rows.push(...data);start+=data.length;if(total!==null&&start>=total)break;
+  }
+  state.rows=Array.from(new Map(rows.map(r=>[r.id,r])).values());state.rsvpReady=true;state.rsvpPage=0;say('rsvpStatus');
+ }catch(e){if(auth===state.authRev&&rev===state.rsvpRev)say('rsvpStatus','RSVP belum berhasil dimuat. Coba lagi.','error')}
+ finally{if(auth===state.authRev&&rev===state.rsvpRev){state.loadingRsvp=false;renderRsvp()}}
+}
+function renderRsvp(){
+ const q=$('rsvpSearch').value.trim().toLocaleLowerCase('id-ID'),f=$('attendanceFilter').value,list=state.rows.filter(r=>(!f||r.attendance===f)&&match(q,r.guest_name,r.message));
+ const size=25,max=Math.max(0,Math.ceil(list.length/size)-1);state.rsvpPage=Math.min(state.rsvpPage,max);
+ $('rsvpCount').textContent=state.rsvpReady?list.length+' dari '+state.rows.length+' respons':'Belum ada data yang dimuat';$('rsvpRows').replaceChildren();
+ for(const r of list.slice(state.rsvpPage*size,(state.rsvpPage+1)*size)){const tr=el('tr'),a=el('td');a.append(badge(r.attendance));tr.append(el('td',r.guest_name||'Tamu'),a,el('td',r.message||'—'),el('td',fmt(r.created_at)));$('rsvpRows').append(tr)}
+ if(!list.length)emptyRow($('rsvpRows'),4,state.rsvpReady?'Tidak ada RSVP yang cocok.':'Pilih undangan dan muat data.');
+ $('pageCount').textContent=list.length?'Halaman '+(state.rsvpPage+1)+' dari '+(max+1):'—';$('prev').disabled=state.rsvpPage===0;$('next').disabled=state.rsvpPage>=max;$('exportRsvp').disabled=!state.rsvpReady||state.loadingRsvp;$('refreshRsvp').disabled=!state.rsvpId||state.loadingRsvp;
+}
+function nextCode(){let n=0;for(const w of state.weddings){const m=/^VOW-(\d{1,10})$/.exec(w.wedding_code);if(m)n=Math.max(n,Number(m[1]))}return 'VOW-'+String(n+1).padStart(4,'0')}
+function openEditor(id=null,customerId=null){
+ if(!state.ready||state.saving)return;const w=state.weddings.find(w=>w.id===id);if(id&&!w)return;
+ state.editorId=id;$('weddingForm').reset();$('editorTitle').textContent=w?'Edit undangan':'Undangan baru';$('code').value=w?.wedding_code||nextCode();$('code').readOnly=!!w;$('bride').value=w?.bride_name||'';$('groom').value=w?.groom_name||'';$('date').value=w?.wedding_date||'';$('theme').value=w?.theme||'';$('url').value=w?.website_url||'';$('status').value=w?.status||'draft';
+ const none=el('option','Belum dihubungkan');none.value='';$('owner').replaceChildren(none,...state.customers.map(c=>{const o=el('option',c.email+(c.confirmed?'':' (belum terkonfirmasi)'));o.value=c.id;return o}));
+ if(w?.owner_id&&!state.customers.some(c=>c.id===w.owner_id)){const o=el('option',w.owner_email||'Pemilik lama');o.value=w.owner_id;$('owner').append(o)}
+ $('owner').value=w?.owner_id||customerId||'';say('editorStatus');$('saveWedding').disabled=false;$('saveWedding').textContent='Simpan undangan';$('editor').showModal();
+}
+function closeEditor(){if(!state.saving&&$('editor').open)$('editor').close()}
+async function saveWedding(event){
+ event.preventDefault();if(!state.ready||state.saving)return;
+ const w=state.weddings.find(x=>x.id===state.editorId);
+ const url=$('url').value.trim(),owner=$('owner').value||null;
+ if(url&&!safeUrl(url)){say('editorStatus','Gunakan URL HTTPS undangan yang valid.','error');return}
+ if(w?.owner_id&&owner!==w.owner_id&&!window.confirm('Ganti akun pelanggan? Akun lama akan kehilangan akses ke undangan ini.'))return;
+ const args={p_id:state.editorId,p_code:$('code').value.trim().toUpperCase(),p_bride:$('bride').value.trim(),p_groom:$('groom').value.trim(),p_date:$('date').value||null,p_theme:$('theme').value.trim()||null,p_url:url||null,p_status:$('status').value,p_owner_id:owner};
+ if(!args.p_bride||!args.p_groom){say('editorStatus','Nama pasangan wajib diisi.','error');return}
+ state.saving=true;const auth=state.authRev;$('saveWedding').disabled=true;$('saveWedding').textContent='Menyimpan…';say('editorStatus','Memproses perubahan…');
+ try{const id=await rpc('vowelle_admin_save_wedding',args);if(auth!==state.authRev)return;if(typeof id!=='string'||!id)throw Error('Database belum mengonfirmasi simpan.');state.saving=false;$('editor').close();showPage('weddings');
+  $('weddingSearch').value='';$('statusFilter').value='';
+  try{await loadSnapshot();if(auth===state.authRev)say('appStatus','Undangan '+args.p_code+' berhasil disimpan.','success')}
+  catch(e){if(auth===state.authRev)say('appStatus','Undangan tersimpan, namun daftar belum berhasil dimuat ulang. Klik Muat ulang.','error')}
+ }catch(e){if(auth===state.authRev)say('editorStatus',e.message||'Undangan belum berhasil disimpan.','error')}
+ finally{if(auth===state.authRev){state.saving=false;$('saveWedding').disabled=false;$('saveWedding').textContent='Simpan undangan'}}
+}
+// Excel XLSX asli: ZIP tanpa kompresi + Office Open XML, semua isian sebagai teks.
+const encoder=new TextEncoder();
+const crcTable=Uint32Array.from({length:256},(_,i)=>{for(let j=0;j<8;j++)i=i&1?0xedb88320^(i>>>1):i>>>1;return i>>>0});
+function crc32(data){let c=0xffffffff;for(const byte of data)c=crcTable[(c^byte)&255]^(c>>>8);return (c^0xffffffff)>>>0}
+function zip(files){const local=[],central=[];let offset=0,centralSize=0;for(const [name,value] of Object.entries(files)){const n=encoder.encode(name),data=encoder.encode(value),crc=crc32(data),l=new Uint8Array(30+n.length),ld=new DataView(l.buffer);ld.setUint32(0,0x04034b50,true);ld.setUint16(4,20,true);ld.setUint32(14,crc,true);ld.setUint32(18,data.length,true);ld.setUint32(22,data.length,true);ld.setUint16(26,n.length,true);l.set(n,30);local.push(l,data);const c=new Uint8Array(46+n.length),cd=new DataView(c.buffer);cd.setUint32(0,0x02014b50,true);cd.setUint16(4,20,true);cd.setUint16(6,20,true);cd.setUint32(16,crc,true);cd.setUint32(20,data.length,true);cd.setUint32(24,data.length,true);cd.setUint16(28,n.length,true);cd.setUint32(42,offset,true);c.set(n,46);central.push(c);centralSize+=c.length;offset+=l.length+data.length}const end=new Uint8Array(22),ed=new DataView(end.buffer);ed.setUint32(0,0x06054b50,true);ed.setUint16(8,central.length,true);ed.setUint16(10,central.length,true);ed.setUint32(12,centralSize,true);ed.setUint32(16,offset,true);return new Blob([...local,...central,end],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+const xml=s=>String(s??'').replace(/[^\u0009\u000A\u000D\u0020-\uD7FF\uE000-\uFFFD\u{10000}-\u{10FFFF}]/gu,'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
+function workbook(rows){const x='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',schema='http://schemas.openxmlformats.org/spreadsheetml/2006/main',rel='http://schemas.openxmlformats.org/officeDocument/2006/relationships',pkg='http://schemas.openxmlformats.org/package/2006/relationships';const sheet=rows.map((row,i)=>'<row r="'+(i+1)+'">'+row.map((v,j)=>'<c r="'+String.fromCharCode(65+j)+(i+1)+'" t="inlineStr"><is><t xml:space="preserve">'+xml(v)+'</t></is></c>').join('')+'</row>').join('');
+ return zip({'[Content_Types].xml':x+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>','_rels/.rels':x+'<Relationships xmlns="'+pkg+'"><Relationship Id="rId1" Type="'+rel+'/officeDocument" Target="xl/workbook.xml"/></Relationships>','xl/workbook.xml':x+'<workbook xmlns="'+schema+'" xmlns:r="'+rel+'"><sheets><sheet name="RSVP" sheetId="1" r:id="rId1"/></sheets></workbook>','xl/_rels/workbook.xml.rels':x+'<Relationships xmlns="'+pkg+'"><Relationship Id="rId1" Type="'+rel+'/worksheet" Target="worksheets/sheet1.xml"/></Relationships>','xl/worksheets/sheet1.xml':x+'<worksheet xmlns="'+schema+'"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols><col min="1" max="1" width="30" customWidth="1"/><col min="2" max="2" width="18" customWidth="1"/><col min="3" max="3" width="65" customWidth="1"/><col min="4" max="4" width="30" customWidth="1"/></cols><sheetData>'+sheet+'</sheetData><autoFilter ref="A1:D'+rows.length+'"/></worksheet>'})
+}
+function exportRsvp(){if(!state.rsvpReady)return;const w=state.weddings.find(w=>w.id===state.rsvpId);if(!w)return;const data=[['Nama tamu','Kehadiran','Ucapan & doa','Waktu (WIB)'],...state.rows.map(r=>[r.guest_name,r.attendance,r.message,fmt(r.created_at)])];const url=URL.createObjectURL(workbook(data)),a=el('a');a.href=url;a.download='VOWELLE-RSVP-'+String(w.wedding_code).replace(/[^A-Za-z0-9_-]/g,'_')+'.xlsx';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000)}
+$('year').textContent=new Date().getFullYear();
+$('themeChoices').replaceChildren(...THEMES.map(t=>{const o=el('option');o.value=t;return o}));
+$('showPassword').onclick=()=>{const show=$('password').type==='password';$('password').type=show?'text':'password';$('showPassword').textContent=show?'Sembunyikan':'Lihat';$('showPassword').setAttribute('aria-pressed',String(show))};
+$('loginForm').onsubmit=async e=>{e.preventDefault();if(!db||$('loginBtn').disabled)return;$('loginBtn').disabled=true;$('loginBtn').textContent='Sedang masuk…';say('loginStatus');try{const {data,error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error||!data.session)throw Error();$('password').value='';await enter(data.session)}catch{say('loginStatus','Tidak dapat masuk. Periksa email, kata sandi, dan koneksi.','error')}finally{$('loginBtn').disabled=false;$('loginBtn').textContent='Masuk ke dashboard'}};
+$('logout').onclick=async()=>{try{const{error}=await db.auth.signOut({scope:'local'});if(error)throw error;loginView('Anda sudah keluar.','success')}catch{say('appStatus','Gagal keluar. Coba lagi.','error')}};
+$('refresh').onclick=refreshSnapshot;$('addWedding').onclick=()=>openEditor();$('closeEditor').onclick=$('cancelEditor').onclick=closeEditor;$('editor').addEventListener('cancel',e=>{if(state.saving)e.preventDefault()});$('weddingForm').onsubmit=saveWedding;
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>showPage(b.dataset.page));document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>showPage(b.dataset.go));
+$('weddingSearch').oninput=$('statusFilter').onchange=renderWeddings;$('customerSearch').oninput=renderCustomers;$('rsvpWedding').onchange=e=>selectRsvp(e.target.value);$('rsvpSearch').oninput=$('attendanceFilter').onchange=()=>{state.rsvpPage=0;renderRsvp()};$('prev').onclick=()=>{state.rsvpPage--;renderRsvp()};$('next').onclick=()=>{state.rsvpPage++;renderRsvp()};$('refreshRsvp').onclick=loadRsvp;$('exportRsvp').onclick=exportRsvp;
+(async()=>{if(!db){say('loginStatus','Pustaka Supabase gagal dimuat. Periksa internet lalu muat ulang.','error');return}try{db.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT')loginView();else if(event==='SIGNED_IN'||event==='INITIAL_SESSION')setTimeout(()=>enter(session),0)});const{data,error}=await db.auth.getSession();if(error)throw error;if(data.session)await enter(data.session);else loginView()}catch{loginView('Tidak dapat memeriksa sesi. Silakan masuk kembali.','error')}})();
+</script></body></html>
