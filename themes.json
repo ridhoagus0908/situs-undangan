@@ -296,14 +296,14 @@
   {
     "id": "022",
     "design": "Cinematic Series",
-    "name": "Ivory Dawn",
+    "name": "ivory dawn",
     "category": "Cinematic",
-    "image": "themes/Ivory-Dawn/katalog.webp",
+    "image": "themes/ivory-dawn/katalog.webp",
     "imageFallbacks": [
-      "themes/Ivory-Dawn/cover.webp"
+      "themes/ivory-dawn/cover.webp"
     ],
-    "preview": "themes/Ivory-Dawn/preview.webp",
-    "demo": "themes/Ivory-Dawn/index.html",
+    "preview": "themes/ivory-dawn/preview.webp",
+    "demo": "themes/ivory-dawn/index.html",
     "bg": "#51402e",
     "fg": "#fff7e7"
   },
