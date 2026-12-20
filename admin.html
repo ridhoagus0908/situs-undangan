@@ -84,7 +84,7 @@
 'use strict';
 const SUPABASE_URL='https://dawsjkhldqagxlzgbefx.supabase.co';
 const SUPABASE_KEY='sb_publishable_bM962LEm_shs0GebmkC3YQ_SYZBUNPU';
-const THEMES=["Joglo Pawiwahan", "Royal Palace", "Cinematic Love", "Botanical Élysée", "Sakura Moonlight", "Royal Champagne", "Midnight Elegance", "Eternal Romance", "Emerald Majesty", "Sapphire Royale", "Pearl Blossom", "Ruby Opulence", "Champagne Éternelle", "Crimson Amour", "Midnight Serenade", "Rosé Lumière", "Batak Toba — Ulos Ragi", "Emerald Marble", "Japanese Zen", "Moroccan Mosaic", "Velvet Obsidian"];
+const THEMES=["Joglo Pawiwahan", "Royal Palace", "Cinematic Love", "Botanical Élysée", "Sakura Moonlight", "Royal Champagne", "Midnight Elegance", "Eternal Romance", "Emerald Majesty", "Sapphire Royale", "Pearl Blossom", "Ruby Opulence", "Champagne Éternelle", "Crimson Amour", "Midnight Serenade", "Rosé Lumière", "Batak Toba — Ulos Ragi", "Emerald Marble", "Japanese Zen", "Moroccan Mosaic", "Velvet Obsidian", "Ivory Dawn", "Velvet Nocturne", "Puspa Kencana", "Blush Rhapsody", "Golden Waltz", "Senandung Toba", "Sakura Serenade", "Lavender Moon", "Evergreen Vows"];
 const $=id=>document.getElementById(id);
 const el=(tag,text='',cls='')=>{const n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;return n};
 const db=window.supabase?.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{storageKey:'vowelle-admin-auth',persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
