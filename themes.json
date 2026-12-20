@@ -292,5 +292,131 @@
     "demo": "themes/velvet%20obsidoan/index.html",
     "bg": "#1c161e",
     "fg": "#f3d696"
+  },
+  {
+    "id": "022",
+    "design": "Cinematic Series",
+    "name": "Ivory Dawn",
+    "category": "Cinematic",
+    "image": "themes/ivory-dawn/katalog.webp",
+    "imageFallbacks": [
+      "themes/ivory-dawn/cover.webp"
+    ],
+    "preview": "themes/ivory-dawn/preview.webp",
+    "demo": "themes/ivory-dawn/index.html",
+    "bg": "#51402e",
+    "fg": "#fff7e7"
+  },
+  {
+    "id": "023",
+    "design": "Cinematic Series",
+    "name": "Velvet Nocturne",
+    "category": "Cinematic",
+    "image": "themes/velvet-nocturne/katalog.webp",
+    "imageFallbacks": [
+      "themes/velvet-nocturne/cover.webp"
+    ],
+    "preview": "themes/velvet-nocturne/preview.webp",
+    "demo": "themes/velvet-nocturne/index.html",
+    "bg": "#211b1c",
+    "fg": "#fff2e3"
+  },
+  {
+    "id": "024",
+    "design": "Cinematic Series",
+    "name": "Puspa Kencana",
+    "category": "Cinematic",
+    "image": "themes/puspa-kencana/katalog.webp",
+    "imageFallbacks": [
+      "themes/puspa-kencana/cover.webp"
+    ],
+    "preview": "themes/puspa-kencana/preview.webp",
+    "demo": "themes/puspa-kencana/index.html",
+    "bg": "#392318",
+    "fg": "#fff2cd"
+  },
+  {
+    "id": "025",
+    "design": "Cinematic Series",
+    "name": "Blush Rhapsody",
+    "category": "Cinematic",
+    "image": "themes/blush-rhapsody/katalog.webp",
+    "imageFallbacks": [
+      "themes/blush-rhapsody/cover.webp"
+    ],
+    "preview": "themes/blush-rhapsody/preview.webp",
+    "demo": "themes/blush-rhapsody/index.html",
+    "bg": "#662d3a",
+    "fg": "#fff0e8"
+  },
+  {
+    "id": "026",
+    "design": "Cinematic Series",
+    "name": "Golden Waltz",
+    "category": "Cinematic",
+    "image": "themes/golden-waltz/katalog.webp",
+    "imageFallbacks": [
+      "themes/golden-waltz/cover.webp"
+    ],
+    "preview": "themes/golden-waltz/preview.webp",
+    "demo": "themes/golden-waltz/index.html",
+    "bg": "#302419",
+    "fg": "#fff3d9"
+  },
+  {
+    "id": "027",
+    "design": "Cinematic Series",
+    "name": "Senandung Toba",
+    "category": "Cinematic",
+    "image": "themes/senandung-toba/katalog.webp",
+    "imageFallbacks": [
+      "themes/senandung-toba/cover.webp"
+    ],
+    "preview": "themes/senandung-toba/preview.webp",
+    "demo": "themes/senandung-toba/index.html",
+    "bg": "#490f18",
+    "fg": "#fff3dc"
+  },
+  {
+    "id": "028",
+    "design": "Cinematic Series",
+    "name": "Sakura Serenade",
+    "category": "Cinematic",
+    "image": "themes/sakura-serenade/katalog.webp",
+    "imageFallbacks": [
+      "themes/sakura-serenade/cover.webp"
+    ],
+    "preview": "themes/sakura-serenade/preview.webp",
+    "demo": "themes/sakura-serenade/index.html",
+    "bg": "#29263e",
+    "fg": "#fff1f6"
+  },
+  {
+    "id": "029",
+    "design": "Cinematic Series",
+    "name": "Lavender Moon",
+    "category": "Cinematic",
+    "image": "themes/lavender-moon/katalog.webp",
+    "imageFallbacks": [
+      "themes/lavender-moon/cover.webp"
+    ],
+    "preview": "themes/lavender-moon/preview.webp",
+    "demo": "themes/lavender-moon/index.html",
+    "bg": "#2a2549",
+    "fg": "#f7f0ff"
+  },
+  {
+    "id": "030",
+    "design": "Cinematic Series",
+    "name": "Evergreen Vows",
+    "category": "Cinematic",
+    "image": "themes/evergreen-vows/katalog.webp",
+    "imageFallbacks": [
+      "themes/evergreen-vows/cover.webp"
+    ],
+    "preview": "themes/evergreen-vows/preview.webp",
+    "demo": "themes/evergreen-vows/index.html",
+    "bg": "#162d26",
+    "fg": "#f0f1db"
   }
 ]
