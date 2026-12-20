@@ -24,7 +24,7 @@ const CFG = {
   event:'latar.webp', ending:'cover.webp', portrait:'cover.webp',
   gallery:['cover.webp','latar.webp'],
   photoX:51, // posisi horizontal wajah, dalam persen
-  music:['music.mp3'], // bisa ditambah, misalnya ['music.mp3','lagu2.mp3']
+  music:['music02.mp4'], // bisa ditambah, misalnya ['music.mp3','lagu2.mp3']
   autoStart:false, scrollSpeed:35,
   story:[["2020", "Seikat mawar yang salah alamat mempertemukan kami di depan rumah."], ["2025", "Kami menanam mawar pertama bersama dan bertunangan saat bunganya mekar."], ["2027", "Kini kami siap membangun rumah yang kami impikan."]],
   // Rekening contoh untuk demo. Ganti dengan data penerima sebelum dibagikan.
@@ -212,6 +212,25 @@ select option{background:white;color:black}
 @media(max-height:700px){.ornament{margin:10px auto}.coverBox{padding-block:24px}.coverPhoto{margin-bottom:20px}.noir .coverBox,.java .coverBox,.toba .coverBox,.sakura .coverBox{min-height:max(100%,590px)}.guest strong{margin-bottom:15px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal.pending{opacity:1;transform:none}.backdrop video{display:none}}
 </style>
+<style>
+/* Blush Rhapsody — editorial cinematic content, original cover retained */
+.rail .scene:not(.hero):not(.ending){padding-block:76px;min-height:auto}
+.rail .portrait,.rail .story,.rail .rsvp{background:color-mix(in srgb,var(--ink) 91%,transparent)}
+.rail .countdown{background:linear-gradient(160deg,#662d3aeb,#391820ef)}
+.rail .scene h2{font-size:clamp(38px,9vw,58px)}
+.rail .hero h2{font-size:clamp(58px,12vw,96px)}
+.coupleCard{padding:26px 12px;border:1px solid #e2a0a66b;border-radius:100px 100px 12px 12px;margin:18px auto;max-width:380px}
+.coupleCard .eyebrow{color:var(--gold);margin-bottom:12px}
+.coupleCard h3{font-size:34px}
+.rail .when{display:grid;gap:14px;max-width:380px}
+.rail .when>div{padding:22px;border:1px solid #662d3a55;border-radius:8px}
+.rail .when>div+div{border-left:1px solid #662d3a55}
+.rail .story article{border-bottom:1px solid #e2a0a655;padding-bottom:24px}
+.rail .galleryGrid{gap:12px}.rail .galleryGrid button{border-radius:8px}
+.rail .rsvp form{padding:18px;border:1px solid #e2a0a655;border-radius:12px}
+.rail .ending img{animation:approach 18s ease-out both}
+@media(max-width:900px){.rail .scene:not(.hero):not(.ending){padding-block:60px}.rail .hero h2{font-size:clamp(58px,16vw,90px)}}
+</style>
 </head>
 <body class="lock">
 <aside class="stage" aria-label="Slideshow pernikahan"><div class="stageTitle"><p class="eyebrow">The wedding of</p><h2 class="pair"></h2><time class="date"></time></div><div class="controls"></div></aside>
@@ -224,19 +243,19 @@ select option{background:white;color:black}
 </div>
 <div class="backdrop" aria-hidden="true"><img alt=""><video muted playsinline loop preload="none"></video></div>
 <main class="rail" id="rail" inert>
-<section class="scene hero"><div><p class="eyebrow">The wedding of</p><h2 id="heroNames" tabindex="-1"></h2><time class="date"></time></div></section>
+<section class="scene hero"><div><p class="eyebrow">Our Wedding Invitation</p><h2 id="heroNames" tabindex="-1"></h2><time class="date"></time></div></section>
 <section class="scene quote light"><div class="reveal"><svg class="ornament" aria-hidden="true" viewBox="0 0 160 24" fill="none" stroke="currentColor" stroke-width="1.15"><path d="M2 13H39Q55 13 55 8Q55 4 49 6Q39 16 59 17C72 18 69 0 61 5C55 11 73 13 80 13M80 19C77 13 71 15 73 10Q77 5 80 13"/><path transform="translate(160 0) scale(-1 1)" d="M2 13H39Q55 13 55 8Q55 4 49 6Q39 16 59 17C72 18 69 0 61 5C55 11 73 13 80 13M80 19C77 13 71 15 73 10Q77 5 80 13"/></svg><blockquote>Di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan pasangan untukmu agar kamu merasa tenteram kepadanya, dan menjadikan di antaramu rasa kasih dan sayang.</blockquote><p class="eyebrow">QS. Ar-Rum · 21</p></div></section>
-<section class="scene portrait"><div class="reveal"><h2>Assalamualaikum</h2><p>Dengan memohon rahmat dan rida Allah SWT, kami mengundang Bapak, Ibu, dan Saudara untuk merayakan pernikahan kami.</p><figure><img id="portrait" loading="lazy" alt="Kedua mempelai"></figure><div id="couple"></div></div></section>
-<section class="scene countdown"><div class="reveal"><p class="eyebrow">Save the date</p><h2 id="countTitle">Menuju Hari Bahagia</h2><div class="count" id="count"></div><a class="btn" id="calendar" target="_blank" rel="noopener">Simpan di Kalender</a></div></section>
+<section class="scene portrait"><div class="reveal"><h2>Assalamualaikum Wr. Wb.</h2><p>Dengan memohon rahmat dan rida Allah SWT, kami mengundang Bapak, Ibu, dan Saudara untuk merayakan pernikahan kami.</p><figure><img id="portrait" loading="lazy" alt="Kedua mempelai"></figure><div id="couple"></div></div></section>
+<section class="scene countdown"><div class="reveal"><p class="eyebrow">Save the date</p><h2 id="countTitle">Countdown Timer</h2><div class="count" id="count"></div><a class="btn" id="calendar" target="_blank" rel="noopener">▣ Save the Date</a></div></section>
 <section class="scene event light" id="acara"><div class="reveal"><img id="venuePic" loading="lazy" alt="Suasana acara"><h2>Wedding Event</h2><time class="date"></time><div class="when"><div><h3>Akad Nikah</h3><p id="akad"></p></div><div><h3>Resepsi</h3><p id="resepsi"></p></div></div><h3 id="venue"></h3><p id="address"></p><a class="btn fill" id="maps" target="_blank" rel="noopener">Buka Google Maps</a></div></section>
 <section class="scene story"><div class="reveal"><h2>Our Love Story</h2><div id="story"></div></div></section>
 <section class="scene gallery light"><div class="reveal"><h2>Our Gallery</h2><div class="galleryGrid" id="gallery"></div></div></section>
-<section class="scene rsvp"><div class="reveal"><p class="eyebrow">RSVP</p><h2>Ucapan &amp; Doa</h2><p>Mohon konfirmasi kehadiran Anda dan titipkan doa untuk kami.</p><form id="rsvp">
+<section class="scene rsvp"><div class="reveal"><p class="eyebrow">RSVP</p><h2>RSVP &amp; Wishes</h2><p>Mohon konfirmasi kehadiran Anda dan titipkan doa untuk kami.</p><form id="rsvp">
 <input name="nama" placeholder="Nama Anda" aria-label="Nama Anda" required maxlength="80"><textarea name="pesan" aria-label="Ucapan dan doa" placeholder="Tuliskan ucapan &amp; doa" required rows="4" maxlength="500"></textarea>
 <select name="hadir" aria-label="Konfirmasi kehadiran" required><option value="" disabled selected>Konfirmasi kehadiran</option><option>Hadir</option><option>Tidak Hadir</option></select>
 <button class="fill">Kirim Ucapan &amp; Doa</button></form><p role="status" id="status">Menyiapkan RSVP…</p><div id="messages"></div></div></section>
-<section class="scene gift-scene light"><div class="reveal"><svg class="ornament" aria-hidden="true" viewBox="0 0 160 24" fill="none" stroke="currentColor" stroke-width="1.15"><path d="M2 13H39Q55 13 55 8Q55 4 49 6Q39 16 59 17C72 18 69 0 61 5C55 11 73 13 80 13M80 19C77 13 71 15 73 10Q77 5 80 13"/><path transform="translate(160 0) scale(-1 1)" d="M2 13H39Q55 13 55 8Q55 4 49 6Q39 16 59 17C72 18 69 0 61 5C55 11 73 13 80 13M80 19C77 13 71 15 73 10Q77 5 80 13"/></svg><h2>Wedding Gift</h2><p>Kehadiran dan doa Anda adalah hadiah yang paling berarti bagi kami. Jika ingin mengirim tanda kasih, Anda dapat melihat rekening kami di bawah ini.</p><button id="giftToggle" class="fill" aria-controls="gift" aria-expanded="false">Lihat Rekening</button><div id="gift" hidden></div><p id="giftStatus" role="status"></p></div></section>
-<section class="scene ending"><img id="endingImage" loading="lazy" alt=""><div class="reveal"><p>Terima kasih telah menjadi bagian dari hari bahagia kami.</p><h2 class="pair"></h2><p>Wassalamualaikum Wr. Wb.</p><a id="brand" target="_blank" rel="noopener">VOWELLE</a><button id="replay">Ulangi Undangan</button></div></section>
+<section class="scene gift-scene light"><div class="reveal"><svg class="ornament" aria-hidden="true" viewBox="0 0 160 24" fill="none" stroke="currentColor" stroke-width="1.15"><path d="M2 13H39Q55 13 55 8Q55 4 49 6Q39 16 59 17C72 18 69 0 61 5C55 11 73 13 80 13M80 19C77 13 71 15 73 10Q77 5 80 13"/><path transform="translate(160 0) scale(-1 1)" d="M2 13H39Q55 13 55 8Q55 4 49 6Q39 16 59 17C72 18 69 0 61 5C55 11 73 13 80 13M80 19C77 13 71 15 73 10Q77 5 80 13"/></svg><h2>Wedding Gift</h2><p>Kehadiran dan doa Anda adalah hadiah yang paling berarti bagi kami. Jika ingin mengirim tanda kasih, Anda dapat melihat rekening kami di bawah ini.</p><button id="giftToggle" class="fill" aria-controls="gift" aria-expanded="false">Kirim Hadiah</button><div id="gift" hidden></div><p id="giftStatus" role="status"></p></div></section>
+<section class="scene ending"><img id="endingImage" loading="lazy" alt=""><div class="reveal"><p>Terima kasih telah menjadi bagian dari hari bahagia kami.</p><h2 class="pair"></h2><p>Wassalamualaikum Wr. Wb.</p><p>Kami yang berbahagia</p><a id="brand" target="_blank" rel="noopener">Made with ♥ by VOWELLE</a><button id="replay">Ulangi Undangan</button></div></section>
 </main>
 <div class="tools"><button id="music" aria-pressed="false">♫ Putar</button><button id="nextMusic" hidden aria-label="Lagu berikutnya">Berikutnya</button><button id="auto" aria-pressed="false">↓ Auto</button></div>
 <audio id="audio" preload="none"></audio>
@@ -357,7 +376,7 @@ $('#replay').onclick=()=>{
  opened=false;stopAuto();stopMusic();video.pause();clearTimeout(slideTimer);window.scrollTo(0,0);
  $('#cover').classList.remove('open');$('#cover').inert=false;stage.inert=true;$('#rail').inert=true;document.body.classList.add('lock');$('#open').focus({preventScroll:true})
 };
-CFG.fullNames.forEach((v,i)=>{if(i){let amp=el('span','&');amp.className='amp';$('#couple').append(amp)}$('#couple').append(el('h3',v),el('p',CFG.parents[i]))});
+CFG.fullNames.forEach((v,i)=>{if(i){let amp=el('span','&');amp.className='amp';$('#couple').append(amp)}const card=el('article');card.className='coupleCard';const label=el('p',i?'THE GROOM':'THE BRIDE');label.className='eyebrow';card.append(label,el('h3',v),el('p',CFG.parents[i]));$('#couple').append(card)});
 for(const id of ['venue','akad','resepsi','address'])$('#'+id).textContent=CFG[id];
 $('#maps').href=CFG.maps;
 $('#brand').href='https://wa.me/'+CFG.admin;
