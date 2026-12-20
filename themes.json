@@ -298,12 +298,12 @@
     "design": "Cinematic Series",
     "name": "Ivory Dawn",
     "category": "Cinematic",
-    "image": "themes/IVORY-DAWN/katalog.webp",
+    "image": "themes/Ivory-Dawn/katalog.webp",
     "imageFallbacks": [
-      "themes/IVORY-DAWN/cover.webp"
+      "themes/Ivory-Dawn/cover.webp"
     ],
-    "preview": "themes/IVORY-DAWN/preview.webp",
-    "demo": "themes/IVORY-DAWN/index.html",
+    "preview": "themes/Ivory-Dawn/preview.webp",
+    "demo": "themes/Ivory-Dawn/index.html",
     "bg": "#51402e",
     "fg": "#fff7e7"
   },
