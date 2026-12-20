@@ -56,6 +56,93 @@ function mountPhone(screen,t,i){
  };
  screen.replaceChildren(img);img.src=options[0];
 }
+// Profil Royal Editorial dan Luxury. Hanya baca konfigurasi, gaya dan potongan cover.
+const sheet=document.createElement('style');
+sheet.textContent=`
+#catalog .vw-profile .v-photo{inset:0;width:100%;height:100%;border-radius:0;box-shadow:none;z-index:-2}
+#catalog .vw-profile:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#100d09b8,transparent 27%,#120d0710 65%,#100d0959),linear-gradient(90deg,transparent,#120e0b30);z-index:-1}
+#catalog .vw-profile:after{border-color:#fff0ca;opacity:.58;inset:3.6%}
+#catalog .vw-profile .v-art-title{top:6.4%;left:7%;color:#fff7df;max-width:61%;text-shadow:0 1px 6px #000;letter-spacing:.1em}
+#catalog .vw-profile .v-series{right:6%;top:5.2%;background:#14100cb3;color:#fff4d6;border-color:#eed8a888}
+#catalog .vw-profile .v-preview-label{display:none}
+#catalog .vw-profile .v-phone{top:14%;right:9%;width:49%;aspect-ratio:390/800;transform:none;border:4px solid #171614;border-radius:12%/6%;outline:1px solid #e5cca2;box-shadow:0 14px 30px #100b0899,0 2px 4px #0006;transition:transform .35s}
+#catalog .vw-profile .v-screen{border-radius:10%/5%;background:var(--v-bg)}
+#catalog .vw-profile .v-phone:after{width:26%;left:37%;height:2.6%;top:1%;background:#141311}
+#catalog .vw-profile .v-phone iframe{display:block;position:absolute;top:0;left:0;width:390px;height:800px;max-width:none;pointer-events:none;border:0;transform-origin:0 0}
+#catalog .vw-profile .v-phone:focus-visible{outline:3px solid white}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){#catalog .vw-profile .v-phone:hover{transform:translateY(-2%)}}
+`;
+document.head.append(sheet);
+const pages=new Map(),jobs=new WeakMap();
+const scaleScreen=new ResizeObserver(entries=>{for(const e of entries){
+ const f=e.target.querySelector('iframe');
+ if(f)f.style.transform='scale('+e.contentRect.width/390+','+e.contentRect.height/800+')';
+}});
+function capture(t){
+ const url=new URL(t.demo,location.href);
+ if(!pages.has(url.href))pages.set(url.href,readCover(url,t).catch(err=>{pages.delete(url.href);throw err}));
+ return pages.get(url.href);
+}
+async function readCover(url,t){
+ const res=await fetch(url,{cache:'no-cache',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(9500)});
+ if(!res.ok)throw Error('Demo tidak tersedia');
+ const raw=await res.text(),tmp=document.createElement('template');
+ tmp.innerHTML=raw;
+ const cover=tmp.content.querySelector('#cover');
+ if(!cover)throw Error('Cover tidak ditemukan');
+ const css=Array.from(tmp.content.querySelectorAll('style'),x=>x.textContent).join('\n').replace(/url\([^)]*\)/gi,'none');
+ const cfg=raw.split(/\b(?:const|let|var)\s+CFG\s*=\s*\{/).pop();
+ const field=k=>cfg.match(new RegExp('(?:^|[,{\\s])'+k+'\\s*:\\s*["\']([^"\'\n]*)["\']'))?.[1]?.trim()||'';
+ const strs=s=>Array.from((s||'').matchAll(/["']([^"']*)["']/g),m=>m[1]);
+ const ed=!!cover.querySelector('.cover-photo');
+ const names=ed?strs(cfg.match(/\bnama\s*:\s*\[([^\]]+)\]/)?.[1]):['wanita','pria'].map(k=>cfg.match(new RegExp(k+'\\s*:\\s*\\{[^}]*?panggil\\s*:\\s*["\']([^"\']+)'))?.[1]);
+ if(!names[0]||!names[1])throw Error('Nama belum tersedia');
+ const set=(q,v)=>{for(const el of cover.querySelectorAll(q))el.textContent=v};
+ set('#guest','Tamu Undangan');set('#mono,#coverMono',names.map(x=>x[0]).join(' & '));
+ set('[data-names],#cvNames',names.join(' & '));
+ const cv=cover.querySelector('#cvNames');
+ if(cv)cv.replaceChildren(names[0],document.createElement('br'),'& '+names[1]);
+ const date=field('tanggal').slice(0,10);
+ if(/^\d{4}-\d\d-\d\d$/.test(date))set('[data-date]',new Date(date+'T12:00:00Z').toLocaleDateString('id-ID',{weekday:'long',year:'numeric',month:'long',day:'numeric',timeZone:'UTC'}));
+ const colors=strs(raw.match(/coverPalettes\s*=\s*\[([^\]]+)\]/)?.[1]);
+ const palette=field('coverStyle').toLowerCase();
+ if(colors.length)cover.dataset.palette=colors.find(c=>c===palette||(raw.includes('requestedPalette')&&palette.split(/[ -]/)[0]===c))||'champagne';
+ const gallery=ed?[]:strs(cfg.match(/galeri\s*:\s*\[([^\]]+)\]/)?.[1]);
+ let src='';
+ for(const file of new Set([field('coverPhoto'),...gallery,field('bg'),new URL(t.cover,location.href).href])){
+  if(!file)continue;
+  const path=new URL(file,url);
+  if(path.origin!==location.origin||!/[.](webp|png|jpe?g|avif)$/i.test(path.pathname))continue;
+  const im=new Image();im.decoding='async';im.src=path.href;
+  try{await im.decode();src=path.href;break}catch{}
+ }
+ if(!src)throw Error('Foto tidak ditemukan');
+ const pos=field('coverPosition');
+ cover.style.setProperty('--cover-pos',/^[\d% .a-z-]+$/i.test(pos)?pos:'center 35%');
+ for(const prop of ['--cover-photo','--coverimg','--bgimg','--bg'])cover.style.setProperty(prop,'url("'+src+'")');
+ cover.querySelectorAll('script,iframe,object,embed,link,meta,style,audio,video').forEach(el=>el.remove());
+ const origin=location.origin;
+ return '<!doctype html><html lang="id"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; style-src &#39;unsafe-inline&#39;; img-src '+origin+' data:; base-uri &#39;none&#39;"><style>'+css+'\nhtml,body{margin:0;overflow:hidden}*,*:before,*:after{animation:none!important;transition:none!important}#cover{overflow:hidden!important}#cover h1,#cover #guest,#cover #coverMono,#cover .mono{font-family:Georgia,serif!important}#cover .mono{white-space:nowrap!important;font-size:16px!important;letter-spacing:0!important}#cover .kicker,#cover .eyebrow,#cover button{font-family:Arial,sans-serif}</style></head><body class="lock">'+cover.outerHTML+'</body></html>';
+}
+const visibleCover=new IntersectionObserver(entries=>{for(const e of entries){
+ const s=e.target,job=jobs.get(s);
+ if(!job||!s.isConnected)continue;
+ if(!e.isIntersecting){job.active=false;scaleScreen.unobserve(s);s.querySelector('iframe')?.remove();continue}
+ if(job.active)continue;
+ job.active=true;
+ capture(job.t).then(html=>{
+  if(!job.active||!s.isConnected||s.querySelector('iframe'))return;
+  const frame=document.createElement('iframe');frame.title='Cover '+job.t.name;frame.tabIndex=-1;
+  frame.setAttribute('sandbox','');frame.setAttribute('aria-hidden','true');frame.srcdoc=html;
+  s.replaceChildren(frame);scaleScreen.observe(s);
+ }).catch(()=>{if(s.isConnected)mountPhone(s,job.t,job.i)});
+}},{rootMargin:'420px 0px'});
+function profile(s,t,i){
+ if(!/^(luxury|editorial|royal editorial)( series)?$/i.test(t.cat))return mountPhone(s,t,i);
+ s.closest('.v-art').classList.add('vw-profile');
+ jobs.set(s,{t,i});visibleCover.observe(s);
+}
+
 let saved=null,activeCategory='Semua';
 render=function(cat){
  if(!saved)return;
@@ -67,9 +154,10 @@ render=function(cat){
  $('totalThemes').textContent=themes.length+' Tema Tersedia';
  $('filters').replaceChildren();
  for(const c of ['Semua',...new Set(themes.map(t=>t.cat))]){const b=document.createElement('button');b.textContent=c;b.className=c===cat?'active':'';b.setAttribute('aria-pressed',String(c===cat));b.onclick=()=>render(c);$('filters').append(b);}
+ visibleCover.disconnect();scaleScreen.disconnect();
  $('catalog').innerHTML=filtered.map(t=>`<article class="theme"><div class="v-art" style="--v-bg:${t.bg};--v-fg:${t.fg}"><div class="v-art-title">${esc(t.name)}</div><span class="v-series">${esc(t.cat)}</span><img class="v-photo" alt="Foto tema ${esc(t.name)}" loading="lazy" decoding="async"><a class="v-phone" href="${esc(t.demo)}" target="_blank" rel="noopener" aria-label="Buka demo ${esc(t.name)}"><div class="v-screen"><span>Pratinjau cover</span></div></a><span class="v-preview-label">VOWELLE · COVER PREVIEW</span></div><div class="theme-info"><div class="eyebrow">${esc(t.design)} · ${esc(t.id)}</div><h3>${esc(t.name)}</h3><div class="v-category">${esc(t.cat)} Series</div>${themePriceMarkup(t)}<div class="actions"><a class="btn outline" href="${esc(t.demo)}" target="_blank" rel="noopener">Lihat Demo</a><button class="btn" type="button" onclick="studio(${themes.indexOf(t)})">Gunakan Tema</button></div></div></article>`).join('');
  $('catalog').querySelectorAll('.v-photo').forEach((img,i)=>mountArt(img,filtered[i],i));
- $('catalog').querySelectorAll('.v-screen').forEach((s,i)=>mountPhone(s,filtered[i],i));
+ $('catalog').querySelectorAll('.v-screen').forEach((s,i)=>profile(s,filtered[i],i));
  if(!filtered.length)$('catalog').textContent='Belum ada tema tersedia.';
 };
 
