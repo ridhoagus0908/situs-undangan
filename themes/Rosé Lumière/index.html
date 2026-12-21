@@ -1,5 +1,6 @@
 
 
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -414,10 +415,32 @@ body:not(.lock) .floating-tools .autos{display:flex}
 #hadiah .gift-copy svg{width:20px;height:20px}
 @media(max-width:400px){#hadiah .gift-logo{width:76px;min-width:76px;padding:9px}#hadiah .gift-info b{font-size:15px}#hadiah .gift-copy{width:38px;min-width:38px}}
 
-/* FIX tombol musik — tetap dapat menerima klik pada desktop dan sentuhan di HP. */
-.floating-tools{z-index:120;pointer-events:auto}
-.floating-tools button{pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-body.lock .floating-tools{display:none!important}
+</style>
+<style>
+/* VOWELLE · Rosé Lumière · Latar yang sama dengan kartu katalog 016 */
+body{isolation:isolate;background:#45232b}
+body::before,body::after,.wrap::before,.hero::before{display:none}
+#bgp{inset:0;pointer-events:none;z-index:-2;background:#45232b var(--bgimg,none) center/cover no-repeat;overflow:hidden}
+#bgp::before{content:'';position:absolute;inset:-35px;background:inherit;filter:blur(18px) brightness(.48);transform:scale(1.04)}
+#bgp::after{content:'';position:absolute;inset:0;margin:auto;width:min(100%,max(540px,75svh));height:100%;background:linear-gradient(180deg,#45232b0d,#45232b30 48%,#45232b30),var(--bgimg,none) center/cover no-repeat;box-shadow:0 0 60px #0006}
+.wrap{background:transparent;--gd:#fff1ed;--mu:#eedfca;--sfa:#45232bed}
+.wrap section:not(.hero):not(.ending):not(#rsvp):not(#hadiah){background:linear-gradient(90deg,#45232b55,#45232be3 12%,#45232be3 88%,#45232b55);padding-inline:max(27px,10%)}
+.wrap .hero{min-height:100vh;min-height:100svh;padding:clamp(100px,20svh,240px) 12% max(172px,20svh);background:radial-gradient(ellipse at 50% 47%,#733039ab 8%,#73303999 36%,transparent 70%);text-shadow:0 2px 8px #45232b}
+.hero h1.gold,.wrap h2.gold,.wrap h3.gold{background-image:linear-gradient(105deg,#fff1ed,#fffcef,#fff1ed,#fffcef,#fff1ed);text-shadow:none}
+.hero h1.gold{font-size:clamp(43px,min(13vw,8svh),69px);max-width:100%;overflow-wrap:anywhere}
+.hero .amp{font-size:clamp(28px,5svh,41px);margin:7px 0}
+.hero .eyebrow{color:#fff1ed;font-weight:500}
+.hero .orn{margin-block:clamp(12px,3svh,27px)}
+.hero p:last-child{margin-top:14px!important;color:#fff1ed!important}
+.dock nav,.floating-tools button{background:#45232bf5;border-color:#fff1ed77;--gd:#fff1ed;--mu:#eedfca}
+#rsvp{background:linear-gradient(#45232bc8,#45232bc0),var(--rsvpimg,var(--bgimg,none)) center/cover no-repeat,#45232b}
+@media(max-height:660px){.wrap .hero{padding:95px 12% 151px}.hero .amp{margin:2px}.hero p:last-child{display:none}}
+@media(orientation:landscape) and (max-height:520px){#bgp::after{background-size:cover}.wrap .hero{padding-top:60px}}
+
+#bgp::after{background-image:linear-gradient(#fff1ed14,#fff1ed12),var(--bgimg,none)}
+.wrap .hero{background:radial-gradient(ellipse at 50% 47%,#fff1eddd 8%,#fff1ed88 36%,transparent 67%);text-shadow:0 1px 4px #fffa;color:#45232b;--gd:#733039}
+.hero h1.gold{background-image:linear-gradient(105deg,#45232b,#733039,#45232b);filter:none}
+.hero .eyebrow,.hero p:last-child{color:#733039!important}
 </style>
 </head>
 <body class="lock"><div id="prog"></div><canvas id="confetti"></canvas>
@@ -441,6 +464,9 @@ body.lock .floating-tools{display:none!important}
 <script>
 /* ===== UBAH DATA DI SINI ===== */
 const CFG={
+  // RSVP: kosong untuk demo. Isi kode unik dari Admin untuk pesanan sungguhan.
+  weddingCode: "",
+
   ending:"q1.webp", /* foto penutup */
   endingColor:"#00858b",
   endingWA:"6281260692587",
@@ -448,7 +474,7 @@ const CFG={
   wanita:{nama:"Bulan Syabila",panggil:"Bulan",ortu:"Putri dari Bapak Mahendra Wijaya & Ibu Ratna Maharani"},
   tanggal:"2027-06-20T08:00:00+07:00",
   tglText:"Minggu, 20 Juni 2027",
-  bg:"Rosé Lumière.jpg", /* gambar tema utama */
+  bg:"../catalog/016.webp", /* gambar tema utama */
   coverPhoto:"q6.webp", /* FOTO PENGANTIN di pembukaan, bisa JPG/PNG/WebP */
   coverPosition:"center 35%", /* posisi fokus gambar */
   rsvpPhoto:"", /* kosong = mengikuti bg; atau misalnya "s3.jpg" */
@@ -458,9 +484,10 @@ const CFG={
   maps:"https://maps.google.com/?q=Grand+Mutiara+Ballroom+Jakarta",
   musik:[
     "music01.mp4",
+    "",
+    "",
     // "lagu2.mp3",
   ], /* daftar lagu dalam folder yang sama; format MP3 direkomendasikan */
-  api:"https://script.google.com/macros/s/AKfycbw86LzM2vrA3_vOt_o2ZbzSwkXaXDzGOCoQjAv9YQVbnGcWr9wW1BxJYC_bdWSFmoxPWw/exec",                          /* isi URL Google Apps Script agar ucapan & doa tersimpan */
   ayat:"“Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri, supaya kamu merasa tenteram.”",
   ayatSumber:"QS. Ar-Rum: 21",
   kisah:[["2020","Sebuah pertemuan sederhana di kampus mempertemukan dua hati."],["2023","Kami mengikat niat bersama kedua keluarga."],["2027","Menuju hari bahagia kami."]],
@@ -503,7 +530,7 @@ function resolveImage(files,onSuccess,onFail=()=>{}){
 const root=document.documentElement;
 const cssurl=u=>`url(${JSON.stringify(u)})`;
 const bp=document.createElement("div");bp.id="bgp";document.body.prepend(bp);
-resolveImage([CFG.bg],u=>{root.style.setProperty("--bgimg",cssurl(u));bp.style.backgroundImage=cssurl(u);});
+resolveImage([CFG.bg,"Rosé Lumière.jpg"],u=>{root.style.setProperty("--bgimg",cssurl(u));bp.style.backgroundImage=cssurl(u);});
 root.style.setProperty("--cover-pos",CFG.coverPosition||"center 35%");
 resolveImage([CFG.coverPhoto,...CFG.foto.galeri,CFG.bg],u=>root.style.setProperty("--coverimg",cssurl(u)));
 if(CFG.rsvpPhoto)resolveImage([CFG.rsvpPhoto],u=>root.style.setProperty("--rsvpimg",cssurl(u)));
@@ -545,7 +572,7 @@ $("#app").innerHTML=`
   <label class="sr-only" for="attendance">Konfirmasi kehadiran</label><select id="attendance" name="kehadiran" required><option value="" disabled selected>Konfirmasi kehadiran</option><option value="Hadir">Hadir</option><option value="Tidak Hadir">Tidak Hadir</option></select>
   <button class="btn fill" type="submit">Kirim Ucapan &amp; Doa</button>
  </form>
- <p id="wishStatus" class="wish-status" role="status" aria-live="polite"></p>
+ <p id="wishStatus" class="wish-status" role="status" aria-live="polite">Menyiapkan RSVP…</p>
  <div class="msgs" id="msgs" aria-live="polite"></div>
 </section>
 
@@ -615,60 +642,45 @@ endingEl.style.setProperty("--ending-color",CFG.endingColor);
 /* reveal */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll(".rv").forEach(e=>io.observe(e));
-/* Buka undangan & pemutar musik — metode Sapphire Royale */
-const aud=$("#aud"), mus=$("#music");
-const tracks=(Array.isArray(CFG.musik)?CFG.musik:[CFG.musik])
- .filter(x=>typeof x==="string"&&x.trim()).map(x=>x.trim());
-let trackIndex=0,playingWanted=false;
-aud.preload="metadata";
+/* Buka undangan & pemutar musik — mendukung satu lagu atau playlist. */
+const aud=$("#aud"),mus=$("#music");
+const tracks=(Array.isArray(CFG.musik)?CFG.musik:[CFG.musik]).filter(x=>typeof x==="string"&&x.trim()).map(x=>x.trim());
+let trackIndex=0,failedTracks=0,wantsMusic=false;
 function setMusic(){
  const playing=!aud.paused&&!aud.ended;
  mus.setAttribute("aria-pressed",String(playing));
  mus.setAttribute("aria-label",playing?"Jeda musik":"Putar musik");
  $("#musicIcon").textContent=playing?"Ⅱ":"♪";
- $("#musicLabel").textContent=playing?"Jeda":"Putar";
+ $("#musicLabel").textContent=playing?"Jeda":"Musik";
 }
-function loadTrack(i){
- if(!tracks.length)return;
- trackIndex=(i+tracks.length)%tracks.length;
- aud.src=tracks[trackIndex];
- aud.loop=tracks.length===1;
- mus.title=tracks[trackIndex].split("/").pop();
-}
-function tryPlay(){
- if(!tracks.length){toast("Belum ada file musik.");return;}
- playingWanted=true;
- aud.play().catch(()=>{
-  playingWanted=false;setMusic();
- });
-}
-// Seperti Sapphire Royale: siapkan file audio sebelum pengguna membuka undangan.
-if(tracks.length)loadTrack(0);
-aud.addEventListener("play",setMusic);
+function loadTrack(i){if(!tracks.length)return;trackIndex=(i+tracks.length)%tracks.length;aud.src=tracks[trackIndex];}
+function playMusic(){if(!tracks.length){toast("Belum ada file musik.");return;}wantsMusic=true;aud.play().catch(()=>{setMusic();});}
+aud.addEventListener("play",()=>{failedTracks=0;setMusic();});
 aud.addEventListener("pause",setMusic);
-aud.addEventListener("ended",()=>{
- if(playingWanted&&tracks.length>1){loadTrack(trackIndex+1);tryPlay();}
-});
+aud.addEventListener("ended",()=>{if(wantsMusic&&tracks.length){loadTrack(trackIndex+1);playMusic();}});
 aud.addEventListener("error",()=>{
- playingWanted=false;setMusic();
- mus.title="File musik tidak dapat dibuka. Periksa nama atau format file.";
+ if(!wantsMusic||!tracks.length)return;
+ failedTracks++;
+ if(failedTracks<tracks.length){loadTrack(trackIndex+1);playMusic();}
+ else{wantsMusic=false;setMusic();toast("Musik belum ditemukan. Periksa nama file.");}
 });
-mus.onclick=()=>{
- if(aud.paused){if(aud.error)loadTrack(trackIndex);tryPlay();}
- else{playingWanted=false;aud.pause();}
-};
 $("#open").onclick=()=>{
  launchConfetti();$("#cover").classList.add("hide");$("#cover").setAttribute("aria-hidden","true");
  document.body.classList.remove("lock");$("#dock").classList.add("on");
- window.scrollTo({top:0,behavior:"instant"});tryPlay();
+ window.scrollTo({top:0,behavior:"instant"});
+ if(tracks.length){failedTracks=0;loadTrack(0);playMusic();}
+};
+mus.onclick=()=>{
+ if(!aud.paused){wantsMusic=false;aud.pause();return;}
+ if(!tracks.length){toast("Belum ada file musik.");return;}
+ if(!aud.getAttribute("src")||failedTracks>=tracks.length){failedTracks=0;loadTrack(0);}
+ playMusic();
 };
 $("#replay").onclick=()=>{
- astop();playingWanted=false;aud.pause();window.scrollTo({top:0,behavior:"instant"});
+ astop();wantsMusic=false;aud.pause();window.scrollTo({top:0,behavior:"instant"});
  $("#cover").classList.remove("hide");$("#cover").removeAttribute("aria-hidden");
  document.body.classList.add("lock");$("#dock").classList.remove("on");
 };
-setMusic();
-
 /* hitung mundur */
 const tgt=new Date(CFG.tanggal).getTime();
 (function tick(){const d=tgt-Date.now(),el=$("#cd");
@@ -681,57 +693,7 @@ const gi=()=>N?Math.min(N-1,Math.round(gal.scrollLeft/(gal.firstElementChild.off
 gal.onscroll=()=>{$("#gn").textContent=`${String(gi()+1).padStart(2,"0")} / ${String(N).padStart(2,"0")}`};
 $("#gp").onclick=()=>gal.scrollBy({left:-gal.clientWidth*.7,behavior:"smooth"});
 $("#gx").onclick=()=>gal.scrollBy({left:gal.clientWidth*.7,behavior:"smooth"});
-/* RSVP: status kehadiran dikirim ke server, tidak ditampilkan pada daftar doa. */
-const wishKey="vowelle-luxury-wishes:"+location.pathname;
-let localWishes=[],remoteWishes=[];
-try{const saved=JSON.parse(localStorage.getItem(wishKey)||"[]");if(Array.isArray(saved))localWishes=saved.filter(x=>x&&typeof x.n==="string"&&typeof x.t==="string");}catch{}
-function mergedWishes(){
- const out=[],seen=new Set();
- for(const m of [...localWishes,...remoteWishes]){const key=JSON.stringify([m.n,m.t]);if(seen.has(key))continue;seen.add(key);out.push(m);}
- return out;
-}
-function draw(){
- const list=mergedWishes();
- $("#msgs").innerHTML=list.length?list.map(m=>`<div class="msg"><b>${esc(m.n)}</b><p>${esc(m.t)}</p></div>`).join(""):'<p class="wish-empty">Jadilah yang pertama menyampaikan doa terbaik.</p>';
-}
 function toast(t){const e=document.createElement("div");e.className="toast";e.setAttribute("role","status");e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2600);}
-function setWishStatus(t){$("#wishStatus").textContent=t;}
-draw();
-setWishStatus(CFG.api?"Ucapan ditampilkan di sini.":"Mode demo: ucapan tersimpan di perangkat ini.");
-function kirim(data,saved){
- if(!CFG.api)return;
- const prefix=saved?"Ucapan tersimpan di perangkat ini":"Ucapan tampil di sesi ini";
- fetch(CFG.api,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(data)})
-  .then(()=>{setWishStatus(prefix+"; sinkronisasi sedang diperiksa.");setTimeout(load,1800);})
-  .catch(()=>setWishStatus(prefix+"; belum tersinkron ke server."));
-}
-$("#f2").onsubmit=e=>{
- e.preventDefault();const n=$("#n2").value.trim(),t=$("#u2").value.trim(),kehadiran=$("#attendance").value;
- if(!n||!t||!kehadiran){setWishStatus("Mohon isi nama dan ucapan.");return;}
- localWishes.unshift({n,t,s:"Doa",kehadiran});let saved=true;
- try{localStorage.setItem(wishKey,JSON.stringify(localWishes));}catch{saved=false;}
- draw();e.target.reset();
- setWishStatus(saved?"Ucapan tersimpan di perangkat ini.":"Ucapan tampil di sesi ini; perangkat tidak mengizinkan penyimpanan.");
- if(CFG.api)kirim({tipe:"ucapan",nama:n,ucapan:t,kehadiran},saved);
-};
-window.__ld=function(d){
- if(!d||!Array.isArray(d.msgs))return;
- remoteWishes=d.msgs.filter(m=>m&&["doa","ucapan"].includes(String(m.s||m.tipe||"").toLowerCase()))
-   .map(m=>({n:String(m.n||m.nama||"Tamu"),t:String(m.t||m.ucapan||"")})).filter(m=>m.t.trim());
- draw();
- if(localWishes.length&&localWishes.every(l=>remoteWishes.some(r=>r.n===l.n&&r.t===l.t)))setWishStatus("Ucapan telah tersinkron.");
- else if(localWishes.length)setWishStatus("Ucapan lokal tampil; sinkronisasi belum terverifikasi.");
-};
-function load(){
- if(!CFG.api)return;
- const script=document.createElement("script");
- script.src=CFG.api+(CFG.api.includes("?")?"&":"?")+"callback=__ld&_="+Date.now();
- script.onload=()=>script.remove();
- script.onerror=()=>{script.remove();setWishStatus("Server ucapan belum terhubung; ucapan lokal tetap tersedia.");};
- document.head.appendChild(script);
- setTimeout(()=>script.remove(),15000);
-}
-load();
 /* Tombol rekening tetap tersedia untuk kembali menyembunyikan rekening. */
 $("#showGift").onclick=function(){
  const accounts=$("#giftAccounts"),show=accounts.hidden;
@@ -789,6 +751,156 @@ as.onclick=()=>{
 /* parallax cahaya beranda */
 let sy=0,sq=false;
 addEventListener("scroll",()=>{sy=scrollY;if(!sq){sq=true;requestAnimationFrame(()=>{document.documentElement.style.setProperty("--sy",sy);document.documentElement.style.setProperty("--p",(sy/Math.max(1,document.documentElement.scrollHeight-innerHeight)*100)+"%");sq=false})}},{passive:true});
+</script>
+
+<script>
+// VOWELLE RSVP V2 — mode demo terpisah, data pelanggan memakai kode tetap di CFG.
+(function () {
+  "use strict";
+  const presets = [
+    {form:"f2", list:"msgs", status:"wishStatus", name:"nama", message:"ucapan", attendance:"kehadiran", item:"div", cls:"msg", heading:"b", empty:"wish-empty"},
+    {form:"wishes", list:"messages", status:"status", name:"nama", message:"pesan", attendance:"hadir", item:"div", cls:"message", heading:"strong", empty:"empty-wishes"},
+    {form:"rsvp", list:"messages", status:"status", name:"nama", message:"pesan", attendance:"hadir", item:"div", cls:"message", heading:"strong", empty:"empty"}
+  ];
+  const cfg = presets.find(p => document.getElementById(p.form)?.tagName === "FORM");
+  if (!cfg) return;
+  // Tema Cinematic baru menata ucapan dengan elemen article.
+  if (cfg.form === "rsvp" && document.documentElement.dataset.vowelleRsvpLayout === "article") {
+    cfg.item = "article"; cfg.cls = "";
+  }
+  const form = document.getElementById(cfg.form);
+  const list = document.getElementById(cfg.list);
+  const notice = document.getElementById(cfg.status);
+  const send = form.querySelector('button');
+  if (!list || !notice || !send) return;
+
+  const code = typeof CFG !== "undefined" && typeof CFG.weddingCode === "string" ? CFG.weddingCode.trim() : null;
+  const demo = code === "";
+  const valid = code !== null && (demo || /^[A-Z0-9][A-Z0-9_-]{2,39}$/.test(code));
+  const endpoint = "https://dawsjkhldqagxlzgbefx.supabase.co/rest/v1/rpc/";
+  const publishableKey = "sb_publishable_bM962LEm_shs0GebmkC3YQ_SYZBUNPU";
+  const label = send.textContent;
+  const demoWishes = [];
+  let busy = false, requestVersion = 0;
+
+  function element(tag, value, cls) {
+    const node = document.createElement(tag);
+    node.textContent = String(value ?? "");
+    if (cls) node.className = cls;
+    return node;
+  }
+  function relativeTime(time) {
+    const stamp = Date.parse(time);
+    if (!Number.isFinite(stamp)) return "";
+    const m = Math.max(0, Math.floor((Date.now()-stamp)/60000));
+    return m < 1 ? "Baru saja" : m < 60 ? m+" menit lalu" : m < 1440 ? Math.floor(m/60)+" jam lalu" : Math.floor(m/1440)+" hari lalu";
+  }
+  function showWishes(rows) {
+    const frag = document.createDocumentFragment();
+    for (const row of rows) {
+      if (typeof row?.message !== "string" || !row.message.trim()) continue;
+      const item = element(cfg.item, "", cfg.cls);
+      item.append(element(cfg.heading, row.guest_name || "Tamu"), element("p", row.message));
+      const when = relativeTime(row.created_at);
+      if (when) item.append(element(cfg.form === "f2" ? "em" : "small", "◷ "+when));
+      frag.append(item);
+    }
+    list.replaceChildren(frag.childElementCount ? frag : element("p", demo ? "Belum ada contoh ucapan." : "Belum ada ucapan. Jadilah yang pertama menyampaikan doa.", cfg.empty));
+    list.scrollTop = 0;
+  }
+  async function rpc(name, values = {}) {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 18000);
+    try {
+      const response = await fetch(endpoint+name, {
+        method:"POST", headers:{apikey:publishableKey,"Content-Type":"application/json"},
+        body:JSON.stringify({p_wedding_code:code, ...values}),
+        signal:controller.signal
+      });
+      if (!response.ok) {
+        const failure = Error("RSVP request failed");
+        failure.rejected = response.status >= 400 && response.status < 500 && response.status !== 408 && response.status !== 429;
+        throw failure;
+      }
+      return await response.json();
+    } finally { clearTimeout(timeout); }
+  }
+  async function loadWishes() {
+    if (demo) { showWishes(demoWishes); return; }
+    if (!valid) { list.replaceChildren(element("p","Undangan belum dikonfigurasi.",cfg.empty)); return; }
+    const current = ++requestVersion;
+    list.replaceChildren(element("p","Memuat doa…",cfg.empty));
+    try {
+      const rows = await rpc("get_wishes");
+      if (current !== requestVersion) return;
+      if (!Array.isArray(rows)) throw Error("Respons tidak valid.");
+      // Hanya nama, doa, waktu yang dirender. Status hadir tetap di dashboard.
+      showWishes(rows);
+    } catch {
+      if (current !== requestVersion) return;
+      const retry = element("button","Muat ulang doa");
+      retry.type = "button"; retry.onclick = loadWishes;
+      list.replaceChildren(element("p","Daftar doa belum bisa dimuat.",cfg.empty),retry);
+    }
+  }
+  function prefillName() {
+    try {
+      const input = form.elements.namedItem(cfg.name);
+      const guest = new URLSearchParams(location.search).get("to")?.trim();
+      if (input && guest && !input.value && guest.length <= (input.maxLength > 0 ? input.maxLength : 100)) input.value = guest;
+    } catch {}
+  }
+  form.onsubmit = async function (event) {
+    event.preventDefault();
+    if (!valid || busy) return;
+    const data = new FormData(form);
+    const name = String(data.get(cfg.name) || "").trim();
+    const message = String(data.get(cfg.message) || "").trim();
+    const attendance = String(data.get(cfg.attendance) || "");
+    if (!name || name.length > 100 || !message || message.length > 500 || !["Hadir","Tidak Hadir"].includes(attendance)) {
+      notice.textContent = "Lengkapi nama, ucapan, dan konfirmasi kehadiran Anda.";
+      return;
+    }
+    if (demo) {
+      demoWishes.unshift({guest_name:name,message,created_at:new Date().toISOString()});
+      if (demoWishes.length > 30) demoWishes.length = 30;
+      showWishes(demoWishes); form.reset(); prefillName();
+      notice.textContent = "Mode demo: contoh ucapan tampil sementara di halaman ini. Tidak ada data yang dikirim ke database.";
+      return;
+    }
+    busy = true;
+    const controls = Array.from(form.elements).map(control => [control,control.disabled]);
+    controls.forEach(([control]) => { control.disabled = true; });
+    send.textContent = "Mengirim…";
+    notice.textContent = "Mohon tunggu sebentar.";
+    try {
+      const result = await rpc("submit_rsvp",{p_guest_name:name,p_attendance:attendance,p_message:message});
+      if (typeof result !== "string" || !result.trim()) throw Error("Belum terkonfirmasi.");
+      form.reset(); prefillName();
+      notice.textContent = "Terima kasih! Konfirmasi kehadiran dan doa Anda sudah tersimpan.";
+      loadWishes();
+    } catch (error) {
+      notice.textContent = error.rejected
+        ? "RSVP belum dapat diterima. Periksa isian atau hubungi penyelenggara."
+        : "Pengiriman belum terkonfirmasi. Periksa koneksi dan daftar doa sebelum mengirim ulang.";
+    } finally {
+      controls.forEach(([control,disabled]) => { control.disabled = disabled; });
+      busy = false; send.textContent = label;
+    }
+  };
+  prefillName();
+  list.setAttribute("aria-live","polite");
+  if (!valid) {
+    send.disabled = true;
+    notice.textContent = "Kode pernikahan belum valid. Hubungi penyelenggara.";
+  } else if (demo) {
+    notice.textContent = "Mode demo — ucapan tidak dikirim ke database dan hilang saat halaman dimuat ulang.";
+  } else {
+    notice.textContent = "Nama dan doa ditampilkan pada undangan. Status kehadiran hanya untuk penyelenggara.";
+  }
+  loadWishes();
+})();
+
 </script>
 </body>
 </html>
